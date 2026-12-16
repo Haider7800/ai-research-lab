@@ -1,0 +1,53 @@
+{
+  "setup": {
+    "dataset": "SQuAD v1.1 dev",
+    "articles": 48,
+    "questions": 2000,
+    "k": 3,
+    "seed": 42,
+    "dense_model": "all-MiniLM-L6-v2",
+    "query_encode_ms": 1.11
+  },
+  "results": [
+    {
+      "chunk_words": 32,
+      "n_chunks": 7953,
+      "bm25_hit": 66.5,
+      "dense_hit": 66.8,
+      "avg_context_words": 95.8,
+      "dense_index_s": 16.0
+    },
+    {
+      "chunk_words": 64,
+      "n_chunks": 3989,
+      "bm25_hit": 77.8,
+      "dense_hit": 75.0,
+      "avg_context_words": 191.4,
+      "dense_index_s": 18.2
+    },
+    {
+      "chunk_words": 128,
+      "n_chunks": 2007,
+      "bm25_hit": 85.5,
+      "dense_hit": 76.1,
+      "avg_context_words": 379.7,
+      "dense_index_s": 17.1
+    },
+    {
+      "chunk_words": 256,
+      "n_chunks": 1016,
+      "bm25_hit": 89.8,
+      "dense_hit": 74.2,
+      "avg_context_words": 752.1,
+      "dense_index_s": 11.7
+    },
+    {
+      "chunk_words": 512,
+      "n_chunks": 519,
+      "bm25_hit": 92.9,
+      "dense_hit": 67.0,
+      "avg_context_words": 1480.4,
+      "dense_index_s": 7.2
+    }
+  ]
+}
