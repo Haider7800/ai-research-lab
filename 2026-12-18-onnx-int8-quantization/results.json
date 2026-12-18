@@ -1,0 +1,81 @@
+{
+  "meta": {
+    "model": "mobilenetv2-12.onnx (ONNX Model Zoo)",
+    "dataset": "Imagenette2-160 (10 ImageNet-1k classes)",
+    "calib_images": 100,
+    "val_images": 500,
+    "bench_runs": 200,
+    "intra_op_threads": 4,
+    "onnx_version": "1.23.2",
+    "onnxruntime_version": "1.32.0",
+    "seed": 42
+  },
+  "variants": [
+    {
+      "key": "fp32",
+      "label": "FP32 baseline",
+      "size_mb": 13.32,
+      "top1_pct": 67.8,
+      "top5_pct": 90.0,
+      "fp32_agreement_pct": 100.0,
+      "latency_median_ms": 2.04,
+      "latency_p95_ms": 2.58,
+      "fps_median": 489.6
+    },
+    {
+      "key": "dynamic_int8",
+      "label": "Dynamic INT8 (QUInt8)",
+      "size_mb": 3.43,
+      "top1_pct": 65.0,
+      "top5_pct": 88.8,
+      "fp32_agreement_pct": 85.6,
+      "latency_median_ms": 15.17,
+      "latency_p95_ms": 16.4,
+      "fps_median": 65.9
+    },
+    {
+      "key": "static_noise_minmax",
+      "label": "Static INT8 (Random noise calib)",
+      "size_mb": 3.43,
+      "top1_pct": 16.6,
+      "top5_pct": 50.8,
+      "fp32_agreement_pct": 20.4,
+      "latency_median_ms": 1.36,
+      "latency_p95_ms": 1.53,
+      "fps_median": 736.4
+    },
+    {
+      "key": "static_real_minmax",
+      "label": "Static INT8 (Real calib, MinMax)",
+      "size_mb": 3.43,
+      "top1_pct": 68.0,
+      "top5_pct": 88.0,
+      "fp32_agreement_pct": 79.0,
+      "latency_median_ms": 1.36,
+      "latency_p95_ms": 1.56,
+      "fps_median": 733.8
+    },
+    {
+      "key": "static_real_percentile",
+      "label": "Static INT8 (Real calib, Percentile)",
+      "size_mb": 3.43,
+      "top1_pct": 65.6,
+      "top5_pct": 88.6,
+      "fp32_agreement_pct": 78.8,
+      "latency_median_ms": 1.37,
+      "latency_p95_ms": 1.45,
+      "fps_median": 732.6
+    },
+    {
+      "key": "static_real_entropy",
+      "label": "Static INT8 (Real calib, Entropy)",
+      "size_mb": 3.43,
+      "top1_pct": 68.0,
+      "top5_pct": 88.0,
+      "fp32_agreement_pct": 79.0,
+      "latency_median_ms": 1.42,
+      "latency_p95_ms": 1.51,
+      "fps_median": 702.2
+    }
+  ]
+}
