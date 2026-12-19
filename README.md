@@ -9,9 +9,9 @@ Every folder is one experiment with its code, exact setup (hardware, model, data
 | 2026-12-16 | [RAG chunk size vs retrieval hit@3 (BM25 vs dense)](2026-12-16-rag-chunk-size/) | https://www.linkedin.com/feed/update/urn:li:activity:7539277522769870848/ |
 | 2026-12-18 | [ONNX Runtime CPU INT8 quantization (dynamic vs static & calibration)](2026-12-18-onnx-int8-quantization/) | https://www.linkedin.com/feed/update/urn:li:activity:7539638706383712256/ |
 | 2026-12-19 | [Temperature scaling & Split Conformal Prediction vs raw softmax thresholds (20 Newsgroups)](2026-12-19-conformal-prediction-calibration/) | https://www.linkedin.com/feed/update/urn:li:activity:7540003749503660033/ |
+| 2026-12-20 | [FocusRoast AI — Real-Time CV + Voice Roast Bot](2026-12-20-focusroast-ai/) | [Live App](https://focusroast.apps.grok.bot) |
 
 Built by Hafiz Haider Ali, Junior AI Engineer @ AI Instant Labs and BS AI student.
 Also see: [ElderGuard, a real-time fall & inactivity alarm](https://github.com/Haider7800/elderguard-fall-inactivity-alert).
 
 License: MIT
-| 2026-12-20 | [FocusRoast AI — Real-Time CV + Voice Roast Bot](./2026-12-20-focusroast-ai/) | [Live App](https://focusroast.apps.grok.bot) |
