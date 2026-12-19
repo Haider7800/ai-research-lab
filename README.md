@@ -14,3 +14,4 @@ Built by Hafiz Haider Ali, Junior AI Engineer @ AI Instant Labs and BS AI studen
 Also see: [ElderGuard, a real-time fall & inactivity alarm](https://github.com/Haider7800/elderguard-fall-inactivity-alert).
 
 License: MIT
+| 2026-12-20 | [FocusRoast AI — Real-Time CV + Voice Roast Bot](./2026-12-20-focusroast-ai/) | [Live App](https://focusroast.apps.grok.bot) |

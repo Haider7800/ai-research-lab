@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="FocusRoast AI watches your posture and attention in the browser, then roasts distractions out loud. No API keys required."
+    />
+    <title>FocusRoast AI</title>
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body data-mode="idle">
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <span class="mark" aria-hidden="true"></span>
+          <div>
+            <h1>FocusRoast AI</h1>
+            <p>Real-time posture CV · voice roast bot · zero API keys</p>
+          </div>
+        </div>
+        <div class="top-actions">
+          <button id="webcam-btn" class="btn" type="button" data-testid="webcam-mode-btn">Live Webcam</button>
+          <button id="demo-btn" class="btn primary" type="button" data-testid="demo-mode-btn">1-Click Demo Mode</button>
+          <button id="mute-btn" class="btn ghost" type="button" aria-pressed="false" data-testid="mute-btn">Mute</button>
+          <button id="scorecard-btn" class="btn ghost" type="button" data-testid="scorecard-btn">Session Scorecard</button>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="stage panel">
+          <div class="stage-head">
+            <div>
+              <h2>Live viewport</h2>
+              <p id="status-line">Start Live Webcam or 1-Click Demo Mode.</p>
+            </div>
+            <span id="pipeline" class="pill" data-testid="pipeline">FaceLandmarker idle</span>
+          </div>
+
+          <div class="viewport">
+            <video id="webcam" playsinline muted hidden></video>
+            <canvas id="feed" width="640" height="480" hidden></canvas>
+            <canvas id="overlay" width="640" height="480"></canvas>
+            <div id="start-gate" class="start-gate">
+              <p>No camera required for the demo.</p>
+              <button class="btn primary" type="button" id="gate-demo">Launch Demo Mode</button>
+            </div>
+            <div id="alert-banner" class="alert" hidden data-testid="alert-banner">
+              <span>Roast incoming</span>
+              <p id="alert-text"></p>
+            </div>
+          </div>
+
+          <div id="demo-controls" class="demo-controls" hidden>
+            <div class="demo-states">
+              <button type="button" data-demo="focused" data-testid="demo-focused">Focused</button>
+              <button type="button" data-demo="slouching" data-testid="demo-slouch">Slouching</button>
+              <button type="button" data-demo="phone" data-testid="demo-phone">Checking Phone</button>
+              <button type="button" data-demo="left" data-testid="demo-left">Left Desk</button>
+            </div>
+            <label class="toggle">
+              <input id="auto-cycle" type="checkbox" checked data-testid="auto-cycle" />
+              Auto cycle states
+            </label>
+          </div>
+
+        </section>
+
+        <aside class="hud panel">
+          <h2>Telemetry HUD</h2>
+          <div class="badge-row">
+            <span id="focus-badge" class="state-badge" data-state="idle" data-testid="focus-state">Standby</span>
+            <label class="grace">
+              Grace
+              <input id="grace" type="range" min="1" max="6" step="0.5" value="2.5" />
+              <span id="grace-value">2.5s</span>
+            </label>
+          </div>
+
+          <div class="metrics">
+            <article>
+              <span>Live FPS</span>
+              <strong id="fps" data-testid="fps">—</strong>
+            </article>
+            <article>
+              <span>Latency</span>
+              <strong><span id="latency" data-testid="latency">—</span><small>ms</small></strong>
+            </article>
+            <article>
+              <span>Avg latency</span>
+              <strong><span id="latency-avg" data-testid="latency-avg">—</span><small>ms</small></strong>
+            </article>
+            <article>
+              <span>p95 latency</span>
+              <strong><span id="latency-p95" data-testid="latency-p95">—</span><small>ms</small></strong>
+            </article>
+            <article>
+              <span>Focus score</span>
+              <strong id="focus-score" data-testid="focus-score">100%</strong>
+            </article>
+            <article>
+              <span>Distractions</span>
+              <strong id="distractions" data-testid="distractions">0</strong>
+            </article>
+            <article>
+              <span>Focus streak</span>
+              <strong id="streak" data-testid="streak">0:00</strong>
+            </article>
+            <article>
+              <span>Head pose</span>
+              <strong class="pose-readout">
+                Y <span id="yaw">—</span> · P <span id="pitch">—</span> · R <span id="roll">—</span>
+              </strong>
+            </article>
+          </div>
+
+          <div class="charts">
+            <div>
+              <span>Focus timeline</span>
+              <canvas id="spark" width="320" height="72"></canvas>
+            </div>
+            <div>
+              <span>Latency timeline</span>
+              <canvas id="latency-spark" width="320" height="72"></canvas>
+            </div>
+          </div>
+
+          <div class="personas">
+            <h3>Bot persona</h3>
+            <div id="persona-group" class="persona-group"></div>
+          </div>
+        </aside>
+      </main>
+
+      <section class="panel feed-panel">
+        <div class="stage-head">
+          <h2>Live Roast Feed</h2>
+          <p>Timestamped callouts after the grace threshold.</p>
+        </div>
+        <ol id="roast-feed" class="roast-feed" data-testid="roast-feed"></ol>
+      </section>
+
+      <footer class="credit">FocusRoast AI · Built by Hafiz-builds-ai</footer>
+    </div>
+
+    <dialog id="scorecard" class="scorecard" data-testid="scorecard">
+      <form method="dialog">
+        <h2>Session Scorecard</h2>
+        <div class="score-grid">
+          <article><span>Focus</span><strong id="score-focus">—</strong></article>
+          <article><span>Distractions</span><strong id="score-distractions">—</strong></article>
+          <article><span>Avg FPS</span><strong id="score-fps">—</strong></article>
+          <article><span>Avg latency</span><strong id="score-latency">—</strong></article>
+          <article><span>p95 latency</span><strong id="score-p95">—</strong></article>
+          <article><span>Duration</span><strong id="score-duration">—</strong></article>
+          <article><span>Longest streak</span><strong id="score-streak">—</strong></article>
+        </div>
+        <button id="close-scorecard" class="btn primary" type="submit">Close</button>
+      </form>
+    </dialog>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
