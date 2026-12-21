@@ -13,6 +13,7 @@ Every folder is one experiment with its code, exact setup (hardware, model, data
 | 2026-12-20 | [LoopBreaker AI — Real-Time Multi-Agent Reliability & Circuit Breaker](2026-12-20-loopbreaker-ai/) | https://www.linkedin.com/feed/update/urn:li:activity:7540303247274749952/ |
 | 2026-12-20 | [BargeIn AI — Real-Time Full-Duplex Voice Barge-In Debate Bot](2026-12-20-bargein-ai/) | https://www.linkedin.com/posts/hafiz-builds-ai_voiceai-aiengineer-conversationalai-share-7540430659807305728-c5fk |
 | 2026-12-21 | [GlareGate AI — Real-Time CV Blur, Glare & Exposure Gatekeeper](2026-12-21-glaregate-ai/) | https://www.linkedin.com/feed/update/urn:li:activity:7540668091857518592/ |
+| 2026-12-21 | [EchoRadar AI — Real-Time Ultrasonic Doppler Gesture Radar (Speaker + Mic)](2026-12-21-echoradar-ai/) | Not posted yet |
 
 Built by Hafiz Haider Ali, Junior AI Engineer @ AI Instant Labs and BS AI student.
 Also see: [ElderGuard, a real-time fall & inactivity alarm](https://github.com/Haider7800/elderguard-fall-inactivity-alert).
