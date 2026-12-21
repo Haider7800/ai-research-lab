@@ -1,5 +1,10 @@
 # GlareGate AI
 
+**Live App:** https://glaregate.apps.grok.bot
+
+![GlareGate AI Demo Mode](./glaregate-demo.png)
+
+
 On-device camera quality gatekeeper. It inspects each frame in the browser for blur, specular glare, and bad exposure, then returns **PASS**, **WARN**, or **REJECT** before a downstream VLM, OCR, or YOLO call.
 
 No API key. No frames leave the machine. Webcam video and uploaded images stay in the page.
