@@ -1,56 +1,64 @@
 # GlareGate AI
 
-Real-time, in-browser gatekeeper for document capture. Every animation frame is scored for sharpness, specular glare, skew and framing, and exposure. The gate returns PASS, WARN, or REJECT before a frame is worth an OCR or VLM call.
+On-device camera quality gatekeeper. It inspects each frame in the browser for blur, specular glare, and bad exposure, then returns **PASS**, **WARN**, or **REJECT** before a downstream VLM, OCR, or YOLO call.
 
-The whole pipeline is client-side canvas math. No backend and no API keys.
+No API key. No frames leave the machine. Webcam video and uploaded images stay in the page.
 
-## Run locally
+Built by Hafiz-builds-ai.
+
+## Run
 
 ```bash
-npm install && npm run dev -- --host 0.0.0.0 --port 5173
+npm install
+npm run dev
 ```
 
-Open http://localhost:5173. Demo Mode starts on the crisp document. Switch among the five synthetic scenarios, or run Auto-Cycle Benchmark. Webcam and photo upload use the same pipeline.
+Open the URL Vite prints (default `http://127.0.0.1:5173`).
+
+Production build:
 
 ```bash
 npm run build
+npm run preview
 ```
 
-## Pipeline
+`npm run build` typechecks with `tsc --noEmit`, then bundles with Vite.
 
-Analysis runs on a 384×216 downsample of the 1280×720 frame:
+## What you can do
 
-1. **Sharpness** — luminance, then variance of the 3×3 Laplacian `[0,1,0; 1,-4,1; 0,1,0]`. Default minimum 120.
-2. **Glare** — pixels with luminance > 240 and `max(R,G,B)-min(R,G,B) < 28`, tallied on a 16×9 tile mask and drawn as a heatmap. Default maximum 4%.
-3. **Skew** — Sobel Gx/Gy, magnitude-weighted orientation histogram folded into 0°–45°, plus a framing-margin check. Default maximum 8°.
-4. **Exposure** — mean luminance, dark clip (Y ≤ 15), bright clip (Y ≥ 243), and dynamic range `(p95-p5)/255`.
+- **1-Click Demo** draws a shipping-label inspection scene and runs it through the same pixel pipeline as a camera.
+- Failure modes: **Clean Sharp**, **Motion Blur**, **Harsh Glare**, **Low-Light Dark**.
+- **Auto-Cycle Stress Test** rotates those modes so the gate catches and rejects bad frames live.
+- **Live Webcam** and **Upload Image** use that same pipeline with no synthetic effects applied.
+- **Mask on** paints the live overlay: cyan Laplacian edges, red/amber specular hotspots, and an amber soft-texture field when the frame is blurry.
+- Threshold sliders retune the gate while frames are coming in.
 
-Frame latency is the downsample plus those four stages, timed with `performance.now()`. FPS counts completed frames in the last second, including synthetic-feed rendering.
+## Metrics
 
-The demo scenarios are painted, then really filtered: motion blur is a box convolution, glare is a white low-chroma hotspot, tilt is a rotated clipped draw, and low light is a per-pixel exposure crush. The verdict numbers are measured, not scripted.
+All scores are computed from the RGBA buffer of the frame that is on screen (analysis size 480×270, sampled from the 960×540 working frame).
 
-## Measured on this machine
+- **Sharpness** — variance of a 4-neighbor Laplacian on BT.601 luminance  
+  `L = I(x−1,y) + I(x+1,y) + I(x,y−1) + I(x,y+1) − 4 I(x,y)`
+- **Specular glare %** — share of pixels that are near-white (`Y ≥ 246`, chroma `≤ 14`) and sit inside a saturated hotspot (local density `≥ 58%` in a 23×23 window). Thin text does not count.
+- **Dark clip %** — share of pixels with `Y ≤ 8`.
+- **Bright clip %** — share of pixels with `Y ≥ 250`.
+- **Histogram** — 32 luminance bins of that same `Y`.
 
-Headless Chrome (Playwright), viewport 1280×800, dev server at http://127.0.0.1:5173. Each scenario was reset, then the median of 8 UI samples was taken after more than 48 frames. Gate accuracy was 5/5. Screenshot: `glaregate-demo.png`.
+**REJECT** means at least one hard threshold failed and downstream inference is skipped. **WARN** is inside the margin band and is still forwarded. **PASS** is clear to send.
 
-| Scenario | Verdict | FPS | Live / avg / p95 ms | Sharpness | Glare | Skew | Mean luma |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Crisp Document | PASS | 61.0 | 5.95 / 5.98 / 6.35 | 1641.85 | 0.00% | 0.02° | 80.5 |
-| Motion Blur | REJECT | 32.5 | 4.00 / 3.99 / 4.20 | 4.05 | 0.00% | 0.08° | 80.5 |
-| Specular Glare Flash | REJECT | 61.0 | 6.60 / 6.58 / 6.70 | 1080.90 | 9.26% | 0.06° | 87.8 |
-| Tilted & Off-Frame | REJECT | 61.0 | 6.70 / 6.85 / 7.65 | 2414.20 | 0.00% | 20.44° | 93.0 |
-| Low-Light Underexposed | REJECT | 57.5 | 3.80 / 3.78 / 4.15 | 26.75 | 0.00% | 0.19° | 9.4 |
+Default gates: sharpness floor `400`, glare `8%`, dark clip `18%`, bright clip `20%`. All four are live sliders.
 
-Per-stage median milliseconds (Laplacian / Glare / Sobel / Exposure):
+Latency is the wall time of the downsample, pixel read, and metric pass, measured with `performance.now()`. The HUD shows the latest sample, a 120-frame average, and p95. Inference calls saved is `rejected ÷ inspected`.
 
-| Scenario | Laplacian | Glare | Sobel | Exposure | Other measured gates |
-| --- | ---: | ---: | ---: | ---: | --- |
-| Crisp | 0.55 | 0.29 | 1.56 | 0.47 | dark clip 0%, bright clip 0%, DR 74.51, framing safe |
-| Motion Blur | 0.53 | 0.28 | 1.56 | 0.47 | dark clip 0%, bright clip 0%, DR 72.55, framing safe |
-| Glare | 0.52 | 0.37 | 1.42 | 0.46 | bright clip 8.83%, DR 90.98, framing safe |
-| Tilt | 0.57 | 0.32 | 1.63 | 0.57 | framing unsafe, margin 2.1%, DR 74.90 |
-| Low light | 0.53 | 0.40 | 1.17 | 0.47 | dark clip 70.26%, bright clip 0%, DR 9.02 |
+A startup self-check (`src/lib/selfcheck.ts`) refuses to boot if flat fields, a checkerboard, a single hot pixel, a thin stroke, a real hotspot, the box blur, or the reject message format do not behave.
 
-Motion-blur FPS is lower because that scenario runs a real full-frame box convolution before the CV stages. The latency columns above are the CV frame time, not that convolution.
+## Layout
 
-Thresholds during the run: sharpness min 120, glare max 4%, skew max 8°.
+```
+src/lib/metrics.ts    luminance, Laplacian variance, glare, clips, histogram
+src/lib/effects.ts    motion-blur box filter and low-light crush
+src/lib/scene.ts      synthetic label used by demo mode
+src/lib/gate.ts       PASS / WARN / REJECT
+src/lib/engine.ts     frame loop shared by demo, webcam, and upload
+src/App.tsx           UI, telemetry, event log
+```

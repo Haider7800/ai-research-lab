@@ -1,8 +1,8 @@
-@import 'tailwindcss';
+@import "tailwindcss";
 
 @theme {
-  --font-sans: Inter, 'Liberation Sans', sans-serif;
-  --font-mono: 'JetBrains Mono', 'Liberation Mono', ui-monospace, monospace;
+  --font-sans: "IBM Plex Sans", "Liberation Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 html,
@@ -13,104 +13,67 @@ body,
 
 body {
   margin: 0;
-  background: #090d16;
-  color: #e2e8f0;
+  background: #0a0f1c;
+  color: #e8eef8;
   font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
-button,
-input {
-  font-family: inherit;
+::selection {
+  background: rgba(52, 211, 153, 0.28);
+  color: #fff;
 }
 
-.shell {
-  height: 100%;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-  background:
-    radial-gradient(880px 380px at 0% -10%, rgba(34, 211, 238, 0.08), transparent 58%),
-    radial-gradient(720px 360px at 100% 0%, rgba(251, 113, 133, 0.07), transparent 52%),
-    #090d16;
-}
-
-.panel {
-  background: rgba(12, 19, 34, 0.92);
-  border: 1px solid #1e293b;
-  border-radius: 14px;
-}
-
-.num {
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
-}
-
-.view-canvas {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  background: #070b14;
+:focus-visible {
+  outline: 2px solid #34d399;
+  outline-offset: 2px;
 }
 
 input[type='range'] {
-  appearance: none;
-  height: 4px;
-  border-radius: 999px;
-  background: #1e293b;
-  outline: none;
+  accent-color: #34d399;
+  width: 100%;
 }
 
-input[type='range']::-webkit-slider-thumb {
-  appearance: none;
-  width: 14px;
-  height: 14px;
-  border-radius: 999px;
-  background: #67e8f9;
-  border: 2px solid #0b1220;
-  cursor: pointer;
+.scanline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 18%;
+  background: linear-gradient(to bottom, transparent, rgba(125, 255, 214, 0.1), transparent);
+  animation: scan 3.2s linear infinite;
+  pointer-events: none;
 }
 
-.pass {
-  color: #34d399;
-}
-.warn {
-  color: #fbbf24;
-}
-.fail {
-  color: #fb7185;
-}
-
-.badge-PASS {
-  background: rgba(16, 185, 129, 0.14);
-  color: #34d399;
-  box-shadow: inset 0 0 0 1px rgba(52, 211, 153, 0.45);
-}
-.badge-WARN {
-  background: rgba(245, 158, 11, 0.14);
-  color: #fbbf24;
-  box-shadow: inset 0 0 0 1px rgba(251, 191, 36, 0.45);
-}
-.badge-REJECT {
-  background: rgba(244, 63, 94, 0.14);
-  color: #fb7185;
-  box-shadow: inset 0 0 0 1px rgba(251, 113, 133, 0.5);
+@keyframes scan {
+  from {
+    top: -20%;
+  }
+  to {
+    top: 100%;
+  }
 }
 
-.gate-pass {
-  background: #34d399;
-}
-.gate-warn {
-  background: #fbbf24;
-}
-.gate-fail {
-  background: #fb7185;
+@media (prefers-reduced-motion: reduce) {
+  .scanline {
+    animation: none;
+    display: none;
+  }
+
+  .pulse-reject {
+    animation: none;
+  }
 }
 
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+.pulse-reject {
+  animation: pulse-ring 1.6s ease-out infinite;
 }
-::-webkit-scrollbar-thumb {
-  background: #243044;
-  border-radius: 99px;
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 107, 107, 0.45);
+  }
+  100% {
+    box-shadow: 0 0 0 8px rgba(255, 107, 107, 0);
+  }
 }

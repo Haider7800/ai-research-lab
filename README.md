@@ -12,7 +12,7 @@ Every folder is one experiment with its code, exact setup (hardware, model, data
 | 2026-12-20 | [FocusRoast AI — Real-Time CV + Voice Roast Bot](2026-12-20-focusroast-ai/) | [Live App](https://focusroast.apps.grok.bot) |
 | 2026-12-20 | [LoopBreaker AI — Real-Time Multi-Agent Reliability & Circuit Breaker](2026-12-20-loopbreaker-ai/) | https://www.linkedin.com/feed/update/urn:li:activity:7540303247274749952/ |
 | 2026-12-20 | [BargeIn AI — Real-Time Full-Duplex Voice Barge-In Debate Bot](2026-12-20-bargein-ai/) | https://www.linkedin.com/posts/hafiz-builds-ai_voiceai-aiengineer-conversationalai-share-7540430659807305728-c5fk |
-| 2026-12-21 | [GlareGate AI — Real-Time Camera Blur, Glare & Framing CV Gatekeeper](2026-12-21-glaregate-ai/) | Pending LinkedIn post |
+| 2026-12-21 | [GlareGate AI — Real-Time CV Blur, Glare & Exposure Gatekeeper](2026-12-21-glaregate-ai/) | Coming live |
 
 Built by Hafiz Haider Ali, Junior AI Engineer @ AI Instant Labs and BS AI student.
 Also see: [ElderGuard, a real-time fall & inactivity alarm](https://github.com/Haider7800/elderguard-fall-inactivity-alert).
