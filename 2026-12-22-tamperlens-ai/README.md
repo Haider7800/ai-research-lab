@@ -7,7 +7,7 @@ Built by **Hafiz Haider Ali** ([Hafiz-builds-ai](https://www.linkedin.com/in/haf
 ![TamperLens AI Demo](tamperlens-demo.png)
 
 - **Grok Build Cloud Agent:** https://cursor.com/agents/bc-da59c5de-4f90-534d-a34d-a109eda4e94f
-- **LinkedIn Post:** Pending publish (updated immediately after posting)
+- **LinkedIn Post:** https://www.linkedin.com/feed/update/urn:li:activity:7541147394566938624/
 
 ## Why Naive `|A - B|` Pixel Diff Fails
 
