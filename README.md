@@ -17,7 +17,7 @@ Every folder is one experiment with its code, exact setup (hardware, model, data
 | 2026-12-21 | [SchemaHeal AI — Real-Time 5-Stage Self-Healing JSON & Tool-Call Agent](2026-12-21-schemaheal-ai/) | https://www.linkedin.com/feed/update/urn:li:activity:7540789785230151681/ |
 | 2026-12-22 | [TamperLens AI — Real-Time Visual Tamper & Spot-the-Difference CV Inspector](2026-12-22-tamperlens-ai/) | https://www.linkedin.com/feed/update/urn:li:activity:7541147394566938624/ |
 | 2026-12-23 | [AgentArena AI — Real-Time Multi-Agent Debate & Orchestration Arena](2026-12-23-agentarena-ai/) | https://www.linkedin.com/feed/update/urn:li:activity:7541390809066237954/ |
-| 2026-12-23 | [BoliSwitch AI — Real-Time Urdu-English Code-Switched Voice Command & Intent Router](2026-12-23-boliswitch-ai/) | Not posted yet |
+| 2026-12-23 | [BoliSwitch AI — Real-Time Urdu-English Code-Switched Voice Command & Intent Router](2026-12-23-boliswitch-ai/) | [LinkedIn Post](https://www.linkedin.com/feed/update/urn:li:activity:7541511368856920065/) |
 
 Built by Hafiz Haider Ali, Junior AI Engineer @ AI Instant Labs and BS AI student.
 Also see: [ElderGuard, a real-time fall & inactivity alarm](https://github.com/Haider7800/elderguard-fall-inactivity-alert).
