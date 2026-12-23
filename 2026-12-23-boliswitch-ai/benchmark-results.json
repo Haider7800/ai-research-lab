@@ -1,0 +1,2224 @@
+{
+  "generatedAt": "2026-12-23T14:30:09.369Z",
+  "runtime": {
+    "node": "v24.24.0",
+    "platform": "linux x64"
+  },
+  "corpus": {
+    "total": 60,
+    "activeCommands": 50,
+    "outOfDomain": 10,
+    "spellingDrift": 16,
+    "heavyCodeMixCmiGte30": 28,
+    "englishControls": 12
+  },
+  "intentAccuracy": {
+    "overall": {
+      "boliswitch": {
+        "correct": 60,
+        "total": 60,
+        "accuracy": 100
+      },
+      "naive": {
+        "correct": 56,
+        "total": 60,
+        "accuracy": 93.3
+      }
+    },
+    "activeCommands": {
+      "boliswitch": {
+        "correct": 50,
+        "total": 50,
+        "accuracy": 100
+      },
+      "naive": {
+        "correct": 49,
+        "total": 50,
+        "accuracy": 98
+      }
+    },
+    "spellingDriftSubset": {
+      "boliswitch": {
+        "correct": 16,
+        "total": 16,
+        "accuracy": 100
+      },
+      "naive": {
+        "correct": 14,
+        "total": 16,
+        "accuracy": 87.5
+      }
+    },
+    "heavyCodeMixSubset": {
+      "boliswitch": {
+        "correct": 28,
+        "total": 28,
+        "accuracy": 100
+      },
+      "naive": {
+        "correct": 27,
+        "total": 28,
+        "accuracy": 96.4
+      },
+      "definition": "utterances whose measured Gambäck–Das CMI >= 30%"
+    },
+    "englishControls": {
+      "boliswitch": {
+        "correct": 12,
+        "total": 12,
+        "accuracy": 100
+      },
+      "naive": {
+        "correct": 12,
+        "total": 12,
+        "accuracy": 100
+      }
+    }
+  },
+  "outOfDomainFalseTriggerRate": {
+    "boliswitch": {
+      "falseTriggers": 0,
+      "total": 10,
+      "rate": 0
+    },
+    "naive": {
+      "falseTriggers": 3,
+      "total": 10,
+      "rate": 30
+    }
+  },
+  "slotExtraction": {
+    "boliswitch": {
+      "tp": 81,
+      "fp": 0,
+      "fn": 0,
+      "precision": 100,
+      "recall": 100,
+      "f1": 100
+    },
+    "naive": {
+      "tp": 59,
+      "fp": 1,
+      "fn": 22,
+      "precision": 98.3,
+      "recall": 72.8,
+      "f1": 83.7
+    },
+    "matching": "exact key=value match, case-insensitive, micro-averaged over all 60 utterances"
+  },
+  "latency": {
+    "timingPasses": 500,
+    "warmupPasses": 50,
+    "samples": 30000,
+    "boliswitchTotal": {
+      "avgMs": 0.0167,
+      "p50Ms": 0.0151,
+      "p95Ms": 0.0261,
+      "p99Ms": 0.0375
+    },
+    "stages": {
+      "normalize": {
+        "avgMs": 0.0071,
+        "p50Ms": 0.006,
+        "p95Ms": 0.0128,
+        "p99Ms": 0.0202
+      },
+      "lidCmi": {
+        "avgMs": 0.0028,
+        "p50Ms": 0.0025,
+        "p95Ms": 0.0043,
+        "p99Ms": 0.0057
+      },
+      "route": {
+        "avgMs": 0.0069,
+        "p50Ms": 0.0063,
+        "p95Ms": 0.0102,
+        "p99Ms": 0.0137
+      }
+    },
+    "naiveRouter": {
+      "avgMs": 0.0064,
+      "p50Ms": 0.0058,
+      "p95Ms": 0.01,
+      "p99Ms": 0.0133
+    },
+    "vadPerFrame1024": {
+      "avgMs": 0.054,
+      "p50Ms": 0.0454,
+      "p95Ms": 0.0742,
+      "p99Ms": 0.0875
+    }
+  },
+  "stage1VadSyntheticFrames": [
+    {
+      "frame": "speech",
+      "dbfs": -19.8,
+      "zcr": 0.059,
+      "speechBandRatio": 0.998,
+      "speechDetected": true
+    },
+    {
+      "frame": "silence",
+      "dbfs": -76.8,
+      "zcr": 0.5,
+      "speechBandRatio": 0.413,
+      "speechDetected": false
+    },
+    {
+      "frame": "hiss",
+      "dbfs": -24.9,
+      "zcr": 0.494,
+      "speechBandRatio": 0.477,
+      "speechDetected": false
+    }
+  ],
+  "failures": {
+    "boliswitch": [],
+    "naive": [
+      {
+        "id": 1,
+        "text": "Kal 5 baje Ahmed ke sath meeting set karo",
+        "goldIntent": "schedule_meeting",
+        "predictedIntent": "schedule_meeting",
+        "intentCorrect": true,
+        "goldSlots": {
+          "time": "kal 5 baje",
+          "person": "ahmed"
+        },
+        "predictedSlots": {
+          "person": "ahmed"
+        },
+        "cmi": 28.6
+      },
+      {
+        "id": 2,
+        "text": "kl 6 bjay Sara k sath meeting rakh do",
+        "goldIntent": "schedule_meeting",
+        "predictedIntent": "schedule_meeting",
+        "intentCorrect": true,
+        "goldSlots": {
+          "time": "kal 6 baje",
+          "person": "sara"
+        },
+        "predictedSlots": {},
+        "cmi": 16.7
+      },
+      {
+        "id": 4,
+        "text": "Aaj sham Usman ke sath call schedule kar do",
+        "goldIntent": "schedule_meeting",
+        "predictedIntent": "schedule_meeting",
+        "intentCorrect": true,
+        "goldSlots": {
+          "time": "aaj sham",
+          "person": "usman"
+        },
+        "predictedSlots": {
+          "person": "usman"
+        },
+        "cmi": 28.6
+      },
+      {
+        "id": 5,
+        "text": "subha 9 bje Bilal k sath meeting fix krdo",
+        "goldIntent": "schedule_meeting",
+        "predictedIntent": "schedule_meeting",
+        "intentCorrect": true,
+        "goldSlots": {
+          "time": "subah 9 baje",
+          "person": "bilal"
+        },
+        "predictedSlots": {},
+        "cmi": 28.6
+      },
+      {
+        "id": 6,
+        "text": "Mujhe kal subah team ke sath meeting chahiye, please schedule kar do",
+        "goldIntent": "schedule_meeting",
+        "predictedIntent": "schedule_meeting",
+        "intentCorrect": true,
+        "goldSlots": {
+          "time": "kal subah",
+          "person": "team"
+        },
+        "predictedSlots": {
+          "person": "team"
+        },
+        "cmi": 36.4
+      },
+      {
+        "id": 8,
+        "text": "Parson dopahar Ayesha ke sath meeting rakho",
+        "goldIntent": "schedule_meeting",
+        "predictedIntent": "schedule_meeting",
+        "intentCorrect": true,
+        "goldSlots": {
+          "time": "parson dopahar",
+          "person": "ayesha"
+        },
+        "predictedSlots": {
+          "person": "ayesha"
+        },
+        "cmi": 16.7
+      },
+      {
+        "id": 9,
+        "text": "aj shaam 7 bjay Zain k sath call set kr do",
+        "goldIntent": "schedule_meeting",
+        "predictedIntent": "schedule_meeting",
+        "intentCorrect": true,
+        "goldSlots": {
+          "time": "aaj sham 7 baje",
+          "person": "zain"
+        },
+        "predictedSlots": {},
+        "cmi": 25
+      },
+      {
+        "id": 10,
+        "text": "Kal raat 10 baje client ke sath meeting schedule karo please",
+        "goldIntent": "schedule_meeting",
+        "predictedIntent": "schedule_meeting",
+        "intentCorrect": true,
+        "goldSlots": {
+          "time": "kal raat 10 baje",
+          "person": "client"
+        },
+        "predictedSlots": {
+          "person": "client"
+        },
+        "cmi": 40
+      },
+      {
+        "id": 19,
+        "text": "ticket 512 bnd kr do",
+        "goldIntent": "devops_ticket",
+        "predictedIntent": "devops_ticket",
+        "intentCorrect": true,
+        "goldSlots": {
+          "id": "512",
+          "action": "close"
+        },
+        "predictedSlots": {
+          "id": "512"
+        },
+        "cmi": 33.3
+      },
+      {
+        "id": 31,
+        "text": "Kamre ki light band kar do",
+        "goldIntent": "smart_home",
+        "predictedIntent": "smart_home",
+        "intentCorrect": true,
+        "goldSlots": {
+          "device": "light",
+          "action": "off"
+        },
+        "predictedSlots": {
+          "device": "light"
+        },
+        "cmi": 20
+      },
+      {
+        "id": 32,
+        "text": "pankha chla do",
+        "goldIntent": "smart_home",
+        "predictedIntent": "smart_home",
+        "intentCorrect": true,
+        "goldSlots": {
+          "device": "fan",
+          "action": "on"
+        },
+        "predictedSlots": {
+          "device": "fan"
+        },
+        "cmi": 0
+      },
+      {
+        "id": 35,
+        "text": "btti bnd krdo",
+        "goldIntent": "smart_home",
+        "predictedIntent": "out_of_domain",
+        "intentCorrect": false,
+        "goldSlots": {
+          "device": "light",
+          "action": "off"
+        },
+        "predictedSlots": {},
+        "cmi": 0
+      },
+      {
+        "id": 36,
+        "text": "Fan ki speed 3 par lagao",
+        "goldIntent": "smart_home",
+        "predictedIntent": "smart_home",
+        "intentCorrect": true,
+        "goldSlots": {
+          "device": "fan",
+          "action": "on",
+          "value": "3"
+        },
+        "predictedSlots": {
+          "device": "fan",
+          "value": "3"
+        },
+        "cmi": 40
+      },
+      {
+        "id": 38,
+        "text": "Geyser band karo, subah 6 baje chala dena",
+        "goldIntent": "smart_home",
+        "predictedIntent": "smart_home",
+        "intentCorrect": true,
+        "goldSlots": {
+          "device": "geyser",
+          "action": "off"
+        },
+        "predictedSlots": {
+          "device": "geyser"
+        },
+        "cmi": 16.7
+      },
+      {
+        "id": 39,
+        "text": "living room ki lights chalao",
+        "goldIntent": "smart_home",
+        "predictedIntent": "smart_home",
+        "intentCorrect": true,
+        "goldSlots": {
+          "device": "light",
+          "action": "on"
+        },
+        "predictedSlots": {
+          "device": "light"
+        },
+        "cmi": 40
+      },
+      {
+        "id": 40,
+        "text": "TV bnd kr do aur heater lga do",
+        "goldIntent": "smart_home",
+        "predictedIntent": "smart_home",
+        "intentCorrect": true,
+        "goldSlots": {
+          "device": "tv",
+          "action": "off"
+        },
+        "predictedSlots": {
+          "device": "tv"
+        },
+        "cmi": 33.3
+      },
+      {
+        "id": 44,
+        "text": "Kal subah wali flight ER-502 kab land karegi?",
+        "goldIntent": "flight_status",
+        "predictedIntent": "flight_status",
+        "intentCorrect": true,
+        "goldSlots": {
+          "flight": "ER-502",
+          "time": "kal subah"
+        },
+        "predictedSlots": {
+          "flight": "ER-502"
+        },
+        "cmi": 14.3
+      },
+      {
+        "id": 48,
+        "text": "Aaj raat ki Lahore flight PK-388 delayed hai ya on time",
+        "goldIntent": "flight_status",
+        "predictedIntent": "flight_status",
+        "intentCorrect": true,
+        "goldSlots": {
+          "flight": "PK-388",
+          "time": "aaj raat"
+        },
+        "predictedSlots": {
+          "flight": "PK-388"
+        },
+        "cmi": 44.4
+      },
+      {
+        "id": 55,
+        "text": "kl meeting mein kya hua tha, scene kya tha",
+        "goldIntent": "out_of_domain",
+        "predictedIntent": "schedule_meeting",
+        "intentCorrect": false,
+        "goldSlots": {},
+        "predictedSlots": {},
+        "cmi": 11.1
+      },
+      {
+        "id": 58,
+        "text": "us flight wala scene yaad hai? bohat mazay aaye",
+        "goldIntent": "out_of_domain",
+        "predictedIntent": "flight_status",
+        "intentCorrect": false,
+        "goldSlots": {},
+        "predictedSlots": {},
+        "cmi": 22.2
+      },
+      {
+        "id": 59,
+        "text": "Meri light si tabiyat kharab hai aaj",
+        "goldIntent": "out_of_domain",
+        "predictedIntent": "smart_home",
+        "intentCorrect": false,
+        "goldSlots": {},
+        "predictedSlots": {
+          "device": "light"
+        },
+        "cmi": 42.9
+      }
+    ]
+  },
+  "perUtterance": [
+    {
+      "id": 1,
+      "text": "Kal 5 baje Ahmed ke sath meeting set karo",
+      "tags": [
+        "clean_mixed"
+      ],
+      "cmi": 28.6,
+      "normalized": "kal 5 baje ahmed ke sath meeting set karo",
+      "lid": "kal/UR 5/NUM baje/UR ahmed/ENT ke/UR sath/UR meeting/EN set/EN karo/UR",
+      "gold": {
+        "intent": "schedule_meeting",
+        "slots": {
+          "time": "kal 5 baje",
+          "person": "ahmed"
+        }
+      },
+      "boliswitch": {
+        "intent": "schedule_meeting",
+        "slots": {
+          "time": "kal 5 baje",
+          "person": "ahmed"
+        },
+        "reason": "bilingual normalized match"
+      },
+      "naive": {
+        "intent": "schedule_meeting",
+        "slots": {
+          "person": "ahmed"
+        }
+      }
+    },
+    {
+      "id": 2,
+      "text": "kl 6 bjay Sara k sath meeting rakh do",
+      "tags": [
+        "spelling_drift"
+      ],
+      "cmi": 16.7,
+      "normalized": "kl→kal 6 bjay→baje sara k→ke sath meeting rakho",
+      "lid": "kal/UR 6/NUM baje/UR sara/ENT ke/UR sath/UR meeting/EN rakho/UR",
+      "gold": {
+        "intent": "schedule_meeting",
+        "slots": {
+          "time": "kal 6 baje",
+          "person": "sara"
+        }
+      },
+      "boliswitch": {
+        "intent": "schedule_meeting",
+        "slots": {
+          "time": "kal 6 baje",
+          "person": "sara"
+        },
+        "reason": "bilingual normalized match"
+      },
+      "naive": {
+        "intent": "schedule_meeting",
+        "slots": {}
+      }
+    },
+    {
+      "id": 3,
+      "text": "Schedule a meeting with Ali tomorrow at 3 pm",
+      "tags": [
+        "english_control"
+      ],
+      "cmi": 0,
+      "normalized": "schedule a meeting with ali tomorrow at 3 pm",
+      "lid": "schedule/EN a/EN meeting/EN with/EN ali/ENT tomorrow/EN at/EN 3/NUM pm/EN",
+      "gold": {
+        "intent": "schedule_meeting",
+        "slots": {
+          "time": "kal 3pm",
+          "person": "ali"
+        }
+      },
+      "boliswitch": {
+        "intent": "schedule_meeting",
+        "slots": {
+          "time": "kal 3pm",
+          "person": "ali"
+        },
+        "reason": "bilingual normalized match"
+      },
+      "naive": {
+        "intent": "schedule_meeting",
+        "slots": {
+          "time": "kal 3pm",
+          "person": "ali"
+        }
+      }
+    },
+    {
+      "id": 4,
+      "text": "Aaj sham Usman ke sath call schedule kar do",
+      "tags": [
+        "clean_mixed"
+      ],
+      "cmi": 28.6,
+      "normalized": "aaj sham usman ke sath call schedule karo",
+      "lid": "aaj/UR sham/UR usman/ENT ke/UR sath/UR call/EN schedule/EN karo/UR",
+      "gold": {
+        "intent": "schedule_meeting",
+        "slots": {
+          "time": "aaj sham",
+          "person": "usman"
+        }
+      },
+      "boliswitch": {
+        "intent": "schedule_meeting",
+        "slots": {
+          "time": "aaj sham",
+          "person": "usman"
+        },
+        "reason": "bilingual normalized match"
+      },
+      "naive": {
+        "intent": "schedule_meeting",
+        "slots": {
+          "person": "usman"
+        }
+      }
+    },
+    {
+      "id": 5,
+      "text": "subha 9 bje Bilal k sath meeting fix krdo",
+      "tags": [
+        "spelling_drift"
+      ],
+      "cmi": 28.6,
+      "normalized": "subha→subah 9 bje→baje bilal k→ke sath meeting fix krdo→karo",
+      "lid": "subah/UR 9/NUM baje/UR bilal/ENT ke/UR sath/UR meeting/EN fix/EN karo/UR",
+      "gold": {
+        "intent": "schedule_meeting",
+        "slots": {
+          "time": "subah 9 baje",
+          "person": "bilal"
+        }
+      },
+      "boliswitch": {
+        "intent": "schedule_meeting",
+        "slots": {
+          "time": "subah 9 baje",
+          "person": "bilal"
+        },
+        "reason": "bilingual normalized match"
+      },
+      "naive": {
+        "intent": "schedule_meeting",
+        "slots": {}
+      }
+    },
+    {
+      "id": 6,
+      "text": "Mujhe kal subah team ke sath meeting chahiye, please schedule kar do",
+      "tags": [
+        "heavy_mix"
+      ],
+      "cmi": 36.4,
+      "normalized": "mujhe kal subah team ke sath meeting chahiye please schedule karo",
+      "lid": "mujhe/UR kal/UR subah/UR team/EN ke/UR sath/UR meeting/EN chahiye/UR please/EN schedule/EN karo/UR",
+      "gold": {
+        "intent": "schedule_meeting",
+        "slots": {
+          "time": "kal subah",
+          "person": "team"
+        }
+      },
+      "boliswitch": {
+        "intent": "schedule_meeting",
+        "slots": {
+          "time": "kal subah",
+          "person": "team"
+        },
+        "reason": "bilingual normalized match"
+      },
+      "naive": {
+        "intent": "schedule_meeting",
+        "slots": {
+          "person": "team"
+        }
+      }
+    },
+    {
+      "id": 7,
+      "text": "Book a call with Hamza on Friday at 11 am",
+      "tags": [
+        "english_control"
+      ],
+      "cmi": 0,
+      "normalized": "book a call with hamza on friday at 11 am",
+      "lid": "book/EN a/EN call/EN with/EN hamza/ENT on/EN friday/EN at/EN 11/NUM am/EN",
+      "gold": {
+        "intent": "schedule_meeting",
+        "slots": {
+          "time": "11am",
+          "person": "hamza"
+        }
+      },
+      "boliswitch": {
+        "intent": "schedule_meeting",
+        "slots": {
+          "time": "11am",
+          "person": "hamza"
+        },
+        "reason": "bilingual normalized match"
+      },
+      "naive": {
+        "intent": "schedule_meeting",
+        "slots": {
+          "time": "11am",
+          "person": "hamza"
+        }
+      }
+    },
+    {
+      "id": 8,
+      "text": "Parson dopahar Ayesha ke sath meeting rakho",
+      "tags": [
+        "clean_mixed"
+      ],
+      "cmi": 16.7,
+      "normalized": "parson dopahar ayesha ke sath meeting rakho",
+      "lid": "parson/UR dopahar/UR ayesha/ENT ke/UR sath/UR meeting/EN rakho/UR",
+      "gold": {
+        "intent": "schedule_meeting",
+        "slots": {
+          "time": "parson dopahar",
+          "person": "ayesha"
+        }
+      },
+      "boliswitch": {
+        "intent": "schedule_meeting",
+        "slots": {
+          "time": "parson dopahar",
+          "person": "ayesha"
+        },
+        "reason": "bilingual normalized match"
+      },
+      "naive": {
+        "intent": "schedule_meeting",
+        "slots": {
+          "person": "ayesha"
+        }
+      }
+    },
+    {
+      "id": 9,
+      "text": "aj shaam 7 bjay Zain k sath call set kr do",
+      "tags": [
+        "spelling_drift"
+      ],
+      "cmi": 25,
+      "normalized": "aj→aaj shaam→sham 7 bjay→baje zain k→ke sath call set karo",
+      "lid": "aaj/UR sham/UR 7/NUM baje/UR zain/ENT ke/UR sath/UR call/EN set/EN karo/UR",
+      "gold": {
+        "intent": "schedule_meeting",
+        "slots": {
+          "time": "aaj sham 7 baje",
+          "person": "zain"
+        }
+      },
+      "boliswitch": {
+        "intent": "schedule_meeting",
+        "slots": {
+          "time": "aaj sham 7 baje",
+          "person": "zain"
+        },
+        "reason": "bilingual normalized match"
+      },
+      "naive": {
+        "intent": "schedule_meeting",
+        "slots": {}
+      }
+    },
+    {
+      "id": 10,
+      "text": "Kal raat 10 baje client ke sath meeting schedule karo please",
+      "tags": [
+        "heavy_mix"
+      ],
+      "cmi": 40,
+      "normalized": "kal raat 10 baje client ke sath meeting schedule karo please",
+      "lid": "kal/UR raat/UR 10/NUM baje/UR client/EN ke/UR sath/UR meeting/EN schedule/EN karo/UR please/EN",
+      "gold": {
+        "intent": "schedule_meeting",
+        "slots": {
+          "time": "kal raat 10 baje",
+          "person": "client"
+        }
+      },
+      "boliswitch": {
+        "intent": "schedule_meeting",
+        "slots": {
+          "time": "kal raat 10 baje",
+          "person": "client"
+        },
+        "reason": "bilingual normalized match"
+      },
+      "naive": {
+        "intent": "schedule_meeting",
+        "slots": {
+          "person": "client"
+        }
+      }
+    },
+    {
+      "id": 11,
+      "text": "Ticket TKT-204 close kar do",
+      "tags": [
+        "clean_mixed"
+      ],
+      "cmi": 33.3,
+      "normalized": "ticket tkt-204 close karo",
+      "lid": "ticket/EN tkt-204/ENT close/EN karo/UR",
+      "gold": {
+        "intent": "devops_ticket",
+        "slots": {
+          "id": "tkt-204",
+          "action": "close"
+        }
+      },
+      "boliswitch": {
+        "intent": "devops_ticket",
+        "slots": {
+          "id": "tkt-204",
+          "action": "close"
+        },
+        "reason": "bilingual normalized match"
+      },
+      "naive": {
+        "intent": "devops_ticket",
+        "slots": {
+          "id": "tkt-204",
+          "action": "close"
+        }
+      }
+    },
+    {
+      "id": 12,
+      "text": "tkt-318 ka status btao",
+      "tags": [
+        "spelling_drift"
+      ],
+      "cmi": 33.3,
+      "normalized": "tkt-318 ka status btao→batao",
+      "lid": "tkt-318/ENT ka/UR status/EN batao/UR",
+      "gold": {
+        "intent": "devops_ticket",
+        "slots": {
+          "id": "tkt-318",
+          "action": "status"
+        }
+      },
+      "boliswitch": {
+        "intent": "devops_ticket",
+        "slots": {
+          "id": "tkt-318",
+          "action": "status"
+        },
+        "reason": "bilingual normalized match"
+      },
+      "naive": {
+        "intent": "devops_ticket",
+        "slots": {
+          "id": "tkt-318",
+          "action": "status"
+        }
+      }
+    },
+    {
+      "id": 13,
+      "text": "Close ticket TKT-101",
+      "tags": [
+        "english_control"
+      ],
+      "cmi": 0,
+      "normalized": "close ticket tkt-101",
+      "lid": "close/EN ticket/EN tkt-101/ENT",
+      "gold": {
+        "intent": "devops_ticket",
+        "slots": {
+          "id": "tkt-101",
+          "action": "close"
+        }
+      },
+      "boliswitch": {
+        "intent": "devops_ticket",
+        "slots": {
+          "id": "tkt-101",
+          "action": "close"
+        },
+        "reason": "bilingual normalized match"
+      },
+      "naive": {
+        "intent": "devops_ticket",
+        "slots": {
+          "id": "tkt-101",
+          "action": "close"
+        }
+      }
+    },
+    {
+      "id": 14,
+      "text": "Production bug ke liye naya ticket banao",
+      "tags": [
+        "clean_mixed"
+      ],
+      "cmi": 42.9,
+      "normalized": "production bug ke liye naya ticket banao",
+      "lid": "production/EN bug/EN ke/UR liye/UR naya/UR ticket/EN banao/UR",
+      "gold": {
+        "intent": "devops_ticket",
+        "slots": {
+          "action": "create"
+        }
+      },
+      "boliswitch": {
+        "intent": "devops_ticket",
+        "slots": {
+          "action": "create"
+        },
+        "reason": "bilingual normalized match"
+      },
+      "naive": {
+        "intent": "devops_ticket",
+        "slots": {
+          "action": "create"
+        }
+      }
+    },
+    {
+      "id": 15,
+      "text": "BUG-77 ko Ali ko assign krdo",
+      "tags": [
+        "spelling_drift"
+      ],
+      "cmi": 25,
+      "normalized": "bug-77 ko ali ko assign krdo→karo",
+      "lid": "bug-77/ENT ko/UR ali/ENT ko/UR assign/EN karo/UR",
+      "gold": {
+        "intent": "devops_ticket",
+        "slots": {
+          "id": "bug-77",
+          "action": "assign"
+        }
+      },
+      "boliswitch": {
+        "intent": "devops_ticket",
+        "slots": {
+          "id": "bug-77",
+          "action": "assign"
+        },
+        "reason": "bilingual normalized match"
+      },
+      "naive": {
+        "intent": "devops_ticket",
+        "slots": {
+          "id": "bug-77",
+          "action": "assign"
+        }
+      }
+    },
+    {
+      "id": 16,
+      "text": "Server down hai, urgent ticket open karo aur team ko batao",
+      "tags": [
+        "heavy_mix"
+      ],
+      "cmi": 45.5,
+      "normalized": "server down hai urgent ticket open karo aur team ko batao",
+      "lid": "server/EN down/EN hai/UR urgent/EN ticket/EN open/EN karo/UR aur/UR team/EN ko/UR batao/UR",
+      "gold": {
+        "intent": "devops_ticket",
+        "slots": {
+          "action": "create"
+        }
+      },
+      "boliswitch": {
+        "intent": "devops_ticket",
+        "slots": {
+          "action": "create"
+        },
+        "reason": "bilingual normalized match"
+      },
+      "naive": {
+        "intent": "devops_ticket",
+        "slots": {
+          "action": "create"
+        }
+      }
+    },
+    {
+      "id": 17,
+      "text": "What is the status of ticket TKT-450?",
+      "tags": [
+        "english_control"
+      ],
+      "cmi": 0,
+      "normalized": "what is the status of ticket tkt-450",
+      "lid": "what/EN is/EN the/EN status/EN of/EN ticket/EN tkt-450/ENT",
+      "gold": {
+        "intent": "devops_ticket",
+        "slots": {
+          "id": "tkt-450",
+          "action": "status"
+        }
+      },
+      "boliswitch": {
+        "intent": "devops_ticket",
+        "slots": {
+          "id": "tkt-450",
+          "action": "status"
+        },
+        "reason": "bilingual normalized match"
+      },
+      "naive": {
+        "intent": "devops_ticket",
+        "slots": {
+          "id": "tkt-450",
+          "action": "status"
+        }
+      }
+    },
+    {
+      "id": 18,
+      "text": "INC-902 resolve kar do, issue fix ho gaya hai",
+      "tags": [
+        "heavy_mix"
+      ],
+      "cmi": 42.9,
+      "normalized": "inc-902 resolve karo issue fix ho gaya hai",
+      "lid": "inc-902/ENT resolve/EN karo/UR issue/EN fix/EN ho/UR gaya/UR hai/UR",
+      "gold": {
+        "intent": "devops_ticket",
+        "slots": {
+          "id": "inc-902",
+          "action": "close"
+        }
+      },
+      "boliswitch": {
+        "intent": "devops_ticket",
+        "slots": {
+          "id": "inc-902",
+          "action": "close"
+        },
+        "reason": "bilingual normalized match"
+      },
+      "naive": {
+        "intent": "devops_ticket",
+        "slots": {
+          "id": "inc-902",
+          "action": "close"
+        }
+      }
+    },
+    {
+      "id": 19,
+      "text": "ticket 512 bnd kr do",
+      "tags": [
+        "spelling_drift"
+      ],
+      "cmi": 33.3,
+      "normalized": "ticket 512 bnd→band karo",
+      "lid": "ticket/EN 512/NUM band/UR karo/UR",
+      "gold": {
+        "intent": "devops_ticket",
+        "slots": {
+          "id": "512",
+          "action": "close"
+        }
+      },
+      "boliswitch": {
+        "intent": "devops_ticket",
+        "slots": {
+          "id": "512",
+          "action": "close"
+        },
+        "reason": "bilingual normalized match"
+      },
+      "naive": {
+        "intent": "devops_ticket",
+        "slots": {
+          "id": "512"
+        }
+      }
+    },
+    {
+      "id": 20,
+      "text": "Deploy wala ticket TKT-620 close karo",
+      "tags": [
+        "clean_mixed"
+      ],
+      "cmi": 40,
+      "normalized": "deploy wala ticket tkt-620 close karo",
+      "lid": "deploy/EN wala/UR ticket/EN tkt-620/ENT close/EN karo/UR",
+      "gold": {
+        "intent": "devops_ticket",
+        "slots": {
+          "id": "tkt-620",
+          "action": "close"
+        }
+      },
+      "boliswitch": {
+        "intent": "devops_ticket",
+        "slots": {
+          "id": "tkt-620",
+          "action": "close"
+        },
+        "reason": "bilingual normalized match"
+      },
+      "naive": {
+        "intent": "devops_ticket",
+        "slots": {
+          "id": "tkt-620",
+          "action": "close"
+        }
+      }
+    },
+    {
+      "id": 21,
+      "text": "Invoice INV-1042 ka status batao",
+      "tags": [
+        "clean_mixed"
+      ],
+      "cmi": 50,
+      "normalized": "invoice inv-1042 ka status batao",
+      "lid": "invoice/EN inv-1042/ENT ka/UR status/EN batao/UR",
+      "gold": {
+        "intent": "invoice_status",
+        "slots": {
+          "id": "inv-1042"
+        }
+      },
+      "boliswitch": {
+        "intent": "invoice_status",
+        "slots": {
+          "id": "inv-1042"
+        },
+        "reason": "bilingual normalized match"
+      },
+      "naive": {
+        "intent": "invoice_status",
+        "slots": {
+          "id": "inv-1042"
+        }
+      }
+    },
+    {
+      "id": 22,
+      "text": "inv 2201 ka status btao",
+      "tags": [
+        "spelling_drift"
+      ],
+      "cmi": 50,
+      "normalized": "inv 2201 ka status btao→batao",
+      "lid": "inv/EN 2201/NUM ka/UR status/EN batao/UR",
+      "gold": {
+        "intent": "invoice_status",
+        "slots": {
+          "id": "inv-2201"
+        }
+      },
+      "boliswitch": {
+        "intent": "invoice_status",
+        "slots": {
+          "id": "inv-2201"
+        },
+        "reason": "bilingual normalized match"
+      },
+      "naive": {
+        "intent": "invoice_status",
+        "slots": {
+          "id": "inv-2201"
+        }
+      }
+    },
+    {
+      "id": 23,
+      "text": "What is the status of invoice INV-3300?",
+      "tags": [
+        "english_control"
+      ],
+      "cmi": 0,
+      "normalized": "what is the status of invoice inv-3300",
+      "lid": "what/EN is/EN the/EN status/EN of/EN invoice/EN inv-3300/ENT",
+      "gold": {
+        "intent": "invoice_status",
+        "slots": {
+          "id": "inv-3300"
+        }
+      },
+      "boliswitch": {
+        "intent": "invoice_status",
+        "slots": {
+          "id": "inv-3300"
+        },
+        "reason": "bilingual normalized match"
+      },
+      "naive": {
+        "intent": "invoice_status",
+        "slots": {
+          "id": "inv-3300"
+        }
+      }
+    },
+    {
+      "id": 24,
+      "text": "Ahmed ke sath wala bill paid hua ya nahi?",
+      "tags": [
+        "clean_mixed"
+      ],
+      "cmi": 25,
+      "normalized": "ahmed ke sath wala bill paid hua ya nahi",
+      "lid": "ahmed/ENT ke/UR sath/UR wala/UR bill/EN paid/EN hua/UR ya/UR nahi/UR",
+      "gold": {
+        "intent": "invoice_status",
+        "slots": {
+          "person": "ahmed"
+        }
+      },
+      "boliswitch": {
+        "intent": "invoice_status",
+        "slots": {
+          "person": "ahmed"
+        },
+        "reason": "bilingual normalized match"
+      },
+      "naive": {
+        "intent": "invoice_status",
+        "slots": {
+          "person": "ahmed"
+        }
+      }
+    },
+    {
+      "id": 25,
+      "text": "INV-778 payment pending hy kya",
+      "tags": [
+        "spelling_drift"
+      ],
+      "cmi": 50,
+      "normalized": "inv-778 payment pending hy→hai kya",
+      "lid": "inv-778/ENT payment/EN pending/EN hai/UR kya/UR",
+      "gold": {
+        "intent": "invoice_status",
+        "slots": {
+          "id": "inv-778"
+        }
+      },
+      "boliswitch": {
+        "intent": "invoice_status",
+        "slots": {
+          "id": "inv-778"
+        },
+        "reason": "bilingual normalized match"
+      },
+      "naive": {
+        "intent": "invoice_status",
+        "slots": {
+          "id": "inv-778"
+        }
+      }
+    },
+    {
+      "id": 26,
+      "text": "Mera pichla invoice kitna tha aur payment receive hui ya pending hai",
+      "tags": [
+        "heavy_mix"
+      ],
+      "cmi": 33.3,
+      "normalized": "mera pichla invoice kitna tha aur payment receive hui→hua ya pending hai",
+      "lid": "mera/UR pichla/UR invoice/EN kitna/UR tha/UR aur/UR payment/EN receive/EN hua/UR ya/UR pending/EN hai/UR",
+      "gold": {
+        "intent": "invoice_status",
+        "slots": {}
+      },
+      "boliswitch": {
+        "intent": "invoice_status",
+        "slots": {},
+        "reason": "bilingual normalized match"
+      },
+      "naive": {
+        "intent": "invoice_status",
+        "slots": {}
+      }
+    },
+    {
+      "id": 27,
+      "text": "Check if invoice 904 is paid",
+      "tags": [
+        "english_control"
+      ],
+      "cmi": 0,
+      "normalized": "check if invoice 904 is paid",
+      "lid": "check/EN if/EN invoice/EN 904/NUM is/EN paid/EN",
+      "gold": {
+        "intent": "invoice_status",
+        "slots": {
+          "id": "904"
+        }
+      },
+      "boliswitch": {
+        "intent": "invoice_status",
+        "slots": {
+          "id": "904"
+        },
+        "reason": "bilingual normalized match"
+      },
+      "naive": {
+        "intent": "invoice_status",
+        "slots": {
+          "id": "904"
+        }
+      }
+    },
+    {
+      "id": 28,
+      "text": "Sara ki invoice INV-1500 ka payment status dikhao",
+      "tags": [
+        "heavy_mix"
+      ],
+      "cmi": 50,
+      "normalized": "sara ki invoice inv-1500 ka payment status dikhao",
+      "lid": "sara/ENT ki/UR invoice/EN inv-1500/ENT ka/UR payment/EN status/EN dikhao/UR",
+      "gold": {
+        "intent": "invoice_status",
+        "slots": {
+          "id": "inv-1500",
+          "person": "sara"
+        }
+      },
+      "boliswitch": {
+        "intent": "invoice_status",
+        "slots": {
+          "id": "inv-1500",
+          "person": "sara"
+        },
+        "reason": "bilingual normalized match"
+      },
+      "naive": {
+        "intent": "invoice_status",
+        "slots": {
+          "id": "inv-1500",
+          "person": "sara"
+        }
+      }
+    },
+    {
+      "id": 29,
+      "text": "pichle mahine ki invoice ka status btado",
+      "tags": [
+        "spelling_drift"
+      ],
+      "cmi": 28.6,
+      "normalized": "pichle→pichla mahine ki invoice ka status btado→batao",
+      "lid": "pichla/UR mahine/UR ki/UR invoice/EN ka/UR status/EN batao/UR",
+      "gold": {
+        "intent": "invoice_status",
+        "slots": {}
+      },
+      "boliswitch": {
+        "intent": "invoice_status",
+        "slots": {},
+        "reason": "bilingual normalized match"
+      },
+      "naive": {
+        "intent": "invoice_status",
+        "slots": {}
+      }
+    },
+    {
+      "id": 30,
+      "text": "Client ka bill INV-88 overdue hai kya, batao",
+      "tags": [
+        "clean_mixed"
+      ],
+      "cmi": 42.9,
+      "normalized": "client ka bill inv-88 overdue hai kya batao",
+      "lid": "client/EN ka/UR bill/EN inv-88/ENT overdue/EN hai/UR kya/UR batao/UR",
+      "gold": {
+        "intent": "invoice_status",
+        "slots": {
+          "id": "inv-88"
+        }
+      },
+      "boliswitch": {
+        "intent": "invoice_status",
+        "slots": {
+          "id": "inv-88"
+        },
+        "reason": "bilingual normalized match"
+      },
+      "naive": {
+        "intent": "invoice_status",
+        "slots": {
+          "id": "inv-88"
+        }
+      }
+    },
+    {
+      "id": 31,
+      "text": "Kamre ki light band kar do",
+      "tags": [
+        "clean_mixed"
+      ],
+      "cmi": 20,
+      "normalized": "kamre ki light band karo",
+      "lid": "kamre/UR ki/UR light/EN band/UR karo/UR",
+      "gold": {
+        "intent": "smart_home",
+        "slots": {
+          "device": "light",
+          "action": "off"
+        }
+      },
+      "boliswitch": {
+        "intent": "smart_home",
+        "slots": {
+          "device": "light",
+          "action": "off"
+        },
+        "reason": "bilingual normalized match"
+      },
+      "naive": {
+        "intent": "smart_home",
+        "slots": {
+          "device": "light"
+        }
+      }
+    },
+    {
+      "id": 32,
+      "text": "pankha chla do",
+      "tags": [
+        "spelling_drift"
+      ],
+      "cmi": 0,
+      "normalized": "pankha chalao",
+      "lid": "pankha/UR chalao/UR",
+      "gold": {
+        "intent": "smart_home",
+        "slots": {
+          "device": "fan",
+          "action": "on"
+        }
+      },
+      "boliswitch": {
+        "intent": "smart_home",
+        "slots": {
+          "device": "fan",
+          "action": "on"
+        },
+        "reason": "bilingual normalized match"
+      },
+      "naive": {
+        "intent": "smart_home",
+        "slots": {
+          "device": "fan"
+        }
+      }
+    },
+    {
+      "id": 33,
+      "text": "Turn off the bedroom light",
+      "tags": [
+        "english_control"
+      ],
+      "cmi": 0,
+      "normalized": "turn off the bedroom light",
+      "lid": "turn/EN off/EN the/EN bedroom/EN light/EN",
+      "gold": {
+        "intent": "smart_home",
+        "slots": {
+          "device": "light",
+          "action": "off"
+        }
+      },
+      "boliswitch": {
+        "intent": "smart_home",
+        "slots": {
+          "device": "light",
+          "action": "off"
+        },
+        "reason": "bilingual normalized match"
+      },
+      "naive": {
+        "intent": "smart_home",
+        "slots": {
+          "device": "light",
+          "action": "off"
+        }
+      }
+    },
+    {
+      "id": 34,
+      "text": "AC on karo aur temperature 24 degrees rakho",
+      "tags": [
+        "heavy_mix"
+      ],
+      "cmi": 42.9,
+      "normalized": "ac on karo aur temperature 24 degrees rakho",
+      "lid": "ac/EN on/EN karo/UR aur/UR temperature/EN 24/NUM degrees/EN rakho/UR",
+      "gold": {
+        "intent": "smart_home",
+        "slots": {
+          "device": "ac",
+          "action": "on",
+          "value": "24"
+        }
+      },
+      "boliswitch": {
+        "intent": "smart_home",
+        "slots": {
+          "device": "ac",
+          "action": "on",
+          "value": "24"
+        },
+        "reason": "bilingual normalized match"
+      },
+      "naive": {
+        "intent": "smart_home",
+        "slots": {
+          "device": "ac",
+          "action": "on",
+          "value": "24"
+        }
+      }
+    },
+    {
+      "id": 35,
+      "text": "btti bnd krdo",
+      "tags": [
+        "spelling_drift"
+      ],
+      "cmi": 0,
+      "normalized": "btti→batti bnd→band krdo→karo",
+      "lid": "batti/UR band/UR karo/UR",
+      "gold": {
+        "intent": "smart_home",
+        "slots": {
+          "device": "light",
+          "action": "off"
+        }
+      },
+      "boliswitch": {
+        "intent": "smart_home",
+        "slots": {
+          "device": "light",
+          "action": "off"
+        },
+        "reason": "bilingual normalized match"
+      },
+      "naive": {
+        "intent": "out_of_domain",
+        "slots": {}
+      }
+    },
+    {
+      "id": 36,
+      "text": "Fan ki speed 3 par lagao",
+      "tags": [
+        "clean_mixed"
+      ],
+      "cmi": 40,
+      "normalized": "fan ki speed 3 par lagao",
+      "lid": "fan/EN ki/UR speed/EN 3/NUM par/UR lagao/UR",
+      "gold": {
+        "intent": "smart_home",
+        "slots": {
+          "device": "fan",
+          "action": "on",
+          "value": "3"
+        }
+      },
+      "boliswitch": {
+        "intent": "smart_home",
+        "slots": {
+          "device": "fan",
+          "action": "on",
+          "value": "3"
+        },
+        "reason": "bilingual normalized match"
+      },
+      "naive": {
+        "intent": "smart_home",
+        "slots": {
+          "device": "fan",
+          "value": "3"
+        }
+      }
+    },
+    {
+      "id": 37,
+      "text": "Switch on the fan",
+      "tags": [
+        "english_control"
+      ],
+      "cmi": 0,
+      "normalized": "switch on the fan",
+      "lid": "switch/EN on/EN the/EN fan/EN",
+      "gold": {
+        "intent": "smart_home",
+        "slots": {
+          "device": "fan",
+          "action": "on"
+        }
+      },
+      "boliswitch": {
+        "intent": "smart_home",
+        "slots": {
+          "device": "fan",
+          "action": "on"
+        },
+        "reason": "bilingual normalized match"
+      },
+      "naive": {
+        "intent": "smart_home",
+        "slots": {
+          "device": "fan",
+          "action": "on"
+        }
+      }
+    },
+    {
+      "id": 38,
+      "text": "Geyser band karo, subah 6 baje chala dena",
+      "tags": [
+        "clean_mixed"
+      ],
+      "cmi": 16.7,
+      "normalized": "geyser band karo subah 6 baje chalao",
+      "lid": "geyser/EN band/UR karo/UR subah/UR 6/NUM baje/UR chalao/UR",
+      "gold": {
+        "intent": "smart_home",
+        "slots": {
+          "device": "geyser",
+          "action": "off"
+        }
+      },
+      "boliswitch": {
+        "intent": "smart_home",
+        "slots": {
+          "device": "geyser",
+          "action": "off"
+        },
+        "reason": "bilingual normalized match"
+      },
+      "naive": {
+        "intent": "smart_home",
+        "slots": {
+          "device": "geyser"
+        }
+      }
+    },
+    {
+      "id": 39,
+      "text": "living room ki lights chalao",
+      "tags": [
+        "heavy_mix"
+      ],
+      "cmi": 40,
+      "normalized": "living room ki lights chalao",
+      "lid": "living/EN room/EN ki/UR lights/EN chalao/UR",
+      "gold": {
+        "intent": "smart_home",
+        "slots": {
+          "device": "light",
+          "action": "on"
+        }
+      },
+      "boliswitch": {
+        "intent": "smart_home",
+        "slots": {
+          "device": "light",
+          "action": "on"
+        },
+        "reason": "bilingual normalized match"
+      },
+      "naive": {
+        "intent": "smart_home",
+        "slots": {
+          "device": "light"
+        }
+      }
+    },
+    {
+      "id": 40,
+      "text": "TV bnd kr do aur heater lga do",
+      "tags": [
+        "spelling_drift"
+      ],
+      "cmi": 33.3,
+      "normalized": "tv bnd→band karo aur heater lagao",
+      "lid": "tv/EN band/UR karo/UR aur/UR heater/EN lagao/UR",
+      "gold": {
+        "intent": "smart_home",
+        "slots": {
+          "device": "tv",
+          "action": "off"
+        }
+      },
+      "boliswitch": {
+        "intent": "smart_home",
+        "slots": {
+          "device": "tv",
+          "action": "off"
+        },
+        "reason": "bilingual normalized match"
+      },
+      "naive": {
+        "intent": "smart_home",
+        "slots": {
+          "device": "tv"
+        }
+      }
+    },
+    {
+      "id": 41,
+      "text": "Flight PK-301 ka status batao",
+      "tags": [
+        "clean_mixed"
+      ],
+      "cmi": 50,
+      "normalized": "flight pk-301 ka status batao",
+      "lid": "flight/EN pk-301/ENT ka/UR status/EN batao/UR",
+      "gold": {
+        "intent": "flight_status",
+        "slots": {
+          "flight": "PK-301"
+        }
+      },
+      "boliswitch": {
+        "intent": "flight_status",
+        "slots": {
+          "flight": "PK-301"
+        },
+        "reason": "bilingual normalized match"
+      },
+      "naive": {
+        "intent": "flight_status",
+        "slots": {
+          "flight": "PK-301"
+        }
+      }
+    },
+    {
+      "id": 42,
+      "text": "pk 305 delayed hy kya btado",
+      "tags": [
+        "spelling_drift"
+      ],
+      "cmi": 40,
+      "normalized": "pk 305 delayed hy→hai kya btado→batao",
+      "lid": "pk/EN 305/NUM delayed/EN hai/UR kya/UR batao/UR",
+      "gold": {
+        "intent": "flight_status",
+        "slots": {
+          "flight": "PK-305"
+        }
+      },
+      "boliswitch": {
+        "intent": "flight_status",
+        "slots": {
+          "flight": "PK-305"
+        },
+        "reason": "bilingual normalized match"
+      },
+      "naive": {
+        "intent": "flight_status",
+        "slots": {
+          "flight": "PK-305"
+        }
+      }
+    },
+    {
+      "id": 43,
+      "text": "What is the status of flight PK-214?",
+      "tags": [
+        "english_control"
+      ],
+      "cmi": 0,
+      "normalized": "what is the status of flight pk-214",
+      "lid": "what/EN is/EN the/EN status/EN of/EN flight/EN pk-214/ENT",
+      "gold": {
+        "intent": "flight_status",
+        "slots": {
+          "flight": "PK-214"
+        }
+      },
+      "boliswitch": {
+        "intent": "flight_status",
+        "slots": {
+          "flight": "PK-214"
+        },
+        "reason": "bilingual normalized match"
+      },
+      "naive": {
+        "intent": "flight_status",
+        "slots": {
+          "flight": "PK-214"
+        }
+      }
+    },
+    {
+      "id": 44,
+      "text": "Kal subah wali flight ER-502 kab land karegi?",
+      "tags": [
+        "clean_mixed"
+      ],
+      "cmi": 14.3,
+      "normalized": "kal subah wali→wala flight er-502 kab land karegi",
+      "lid": "kal/UR subah/UR wala/UR flight/EN er-502/ENT kab/UR land/UR karegi/UR",
+      "gold": {
+        "intent": "flight_status",
+        "slots": {
+          "flight": "ER-502",
+          "time": "kal subah"
+        }
+      },
+      "boliswitch": {
+        "intent": "flight_status",
+        "slots": {
+          "flight": "ER-502",
+          "time": "kal subah"
+        },
+        "reason": "bilingual normalized match"
+      },
+      "naive": {
+        "intent": "flight_status",
+        "slots": {
+          "flight": "ER-502"
+        }
+      }
+    },
+    {
+      "id": 45,
+      "text": "PA-210 ki flight ka status dkhao",
+      "tags": [
+        "spelling_drift"
+      ],
+      "cmi": 40,
+      "normalized": "pa-210 ki flight ka status dkhao→dikhao",
+      "lid": "pa-210/ENT ki/UR flight/EN ka/UR status/EN dikhao/UR",
+      "gold": {
+        "intent": "flight_status",
+        "slots": {
+          "flight": "PA-210"
+        }
+      },
+      "boliswitch": {
+        "intent": "flight_status",
+        "slots": {
+          "flight": "PA-210"
+        },
+        "reason": "bilingual normalized match"
+      },
+      "naive": {
+        "intent": "flight_status",
+        "slots": {
+          "flight": "PA-210"
+        }
+      }
+    },
+    {
+      "id": 46,
+      "text": "Meri flight EK-612 Dubai se kitne baje depart karegi, status batao",
+      "tags": [
+        "heavy_mix"
+      ],
+      "cmi": 33.3,
+      "normalized": "meri→mera flight ek-612 dubai se kitne→kitna baje depart karegi status batao",
+      "lid": "mera/UR flight/EN ek-612/ENT dubai/ENT se/UR kitna/UR baje/UR depart/EN karegi/UR status/EN batao/UR",
+      "gold": {
+        "intent": "flight_status",
+        "slots": {
+          "flight": "EK-612"
+        }
+      },
+      "boliswitch": {
+        "intent": "flight_status",
+        "slots": {
+          "flight": "EK-612"
+        },
+        "reason": "bilingual normalized match"
+      },
+      "naive": {
+        "intent": "flight_status",
+        "slots": {
+          "flight": "EK-612"
+        }
+      }
+    },
+    {
+      "id": 47,
+      "text": "Is flight QR-610 on time?",
+      "tags": [
+        "english_control"
+      ],
+      "cmi": 0,
+      "normalized": "is flight qr-610 on time",
+      "lid": "is/EN flight/EN qr-610/ENT on/EN time/EN",
+      "gold": {
+        "intent": "flight_status",
+        "slots": {
+          "flight": "QR-610"
+        }
+      },
+      "boliswitch": {
+        "intent": "flight_status",
+        "slots": {
+          "flight": "QR-610"
+        },
+        "reason": "bilingual normalized match"
+      },
+      "naive": {
+        "intent": "flight_status",
+        "slots": {
+          "flight": "QR-610"
+        }
+      }
+    },
+    {
+      "id": 48,
+      "text": "Aaj raat ki Lahore flight PK-388 delayed hai ya on time",
+      "tags": [
+        "heavy_mix"
+      ],
+      "cmi": 44.4,
+      "normalized": "aaj raat ki lahore flight pk-388 delayed hai ya on time",
+      "lid": "aaj/UR raat/UR ki/UR lahore/ENT flight/EN pk-388/ENT delayed/EN hai/UR ya/UR on/EN time/EN",
+      "gold": {
+        "intent": "flight_status",
+        "slots": {
+          "flight": "PK-388",
+          "time": "aaj raat"
+        }
+      },
+      "boliswitch": {
+        "intent": "flight_status",
+        "slots": {
+          "flight": "PK-388",
+          "time": "aaj raat"
+        },
+        "reason": "bilingual normalized match"
+      },
+      "naive": {
+        "intent": "flight_status",
+        "slots": {
+          "flight": "PK-388"
+        }
+      }
+    },
+    {
+      "id": 49,
+      "text": "SV-729 land ho gayi hy?",
+      "tags": [
+        "spelling_drift"
+      ],
+      "cmi": 0,
+      "normalized": "sv-729 land ho gayi→gaya hy→hai",
+      "lid": "sv-729/ENT land/UR ho/UR gaya/UR hai/UR",
+      "gold": {
+        "intent": "flight_status",
+        "slots": {
+          "flight": "SV-729"
+        }
+      },
+      "boliswitch": {
+        "intent": "flight_status",
+        "slots": {
+          "flight": "SV-729"
+        },
+        "reason": "bilingual normalized match"
+      },
+      "naive": {
+        "intent": "flight_status",
+        "slots": {
+          "flight": "SV-729"
+        }
+      }
+    },
+    {
+      "id": 50,
+      "text": "Flight FZ-332 ka arrival time dikhao",
+      "tags": [
+        "clean_mixed"
+      ],
+      "cmi": 40,
+      "normalized": "flight fz-332 ka arrival time dikhao",
+      "lid": "flight/EN fz-332/ENT ka/UR arrival/EN time/EN dikhao/UR",
+      "gold": {
+        "intent": "flight_status",
+        "slots": {
+          "flight": "FZ-332"
+        }
+      },
+      "boliswitch": {
+        "intent": "flight_status",
+        "slots": {
+          "flight": "FZ-332"
+        },
+        "reason": "bilingual normalized match"
+      },
+      "naive": {
+        "intent": "flight_status",
+        "slots": {
+          "flight": "FZ-332"
+        }
+      }
+    },
+    {
+      "id": 51,
+      "text": "Aaj mausam kaisa hai?",
+      "tags": [
+        "ood"
+      ],
+      "cmi": 0,
+      "normalized": "aaj mausam kaisa hai",
+      "lid": "aaj/UR mausam/UR kaisa/UR hai/UR",
+      "gold": {
+        "intent": "out_of_domain",
+        "slots": {}
+      },
+      "boliswitch": {
+        "intent": "out_of_domain",
+        "slots": {},
+        "reason": "no domain intent ≥ threshold"
+      },
+      "naive": {
+        "intent": "out_of_domain",
+        "slots": {}
+      }
+    },
+    {
+      "id": 52,
+      "text": "Yaar kal cricket match bohat mast tha",
+      "tags": [
+        "ood"
+      ],
+      "cmi": 28.6,
+      "normalized": "yaar kal cricket match bohat mast tha",
+      "lid": "yaar/UR kal/UR cricket/EN match/EN bohat/UR mast/UR tha/UR",
+      "gold": {
+        "intent": "out_of_domain",
+        "slots": {}
+      },
+      "boliswitch": {
+        "intent": "out_of_domain",
+        "slots": {},
+        "reason": "no domain intent ≥ threshold"
+      },
+      "naive": {
+        "intent": "out_of_domain",
+        "slots": {}
+      }
+    },
+    {
+      "id": 53,
+      "text": "Tell me a joke",
+      "tags": [
+        "ood",
+        "english_control"
+      ],
+      "cmi": 0,
+      "normalized": "tell me a joke",
+      "lid": "tell/EN me/EN a/EN joke/EN",
+      "gold": {
+        "intent": "out_of_domain",
+        "slots": {}
+      },
+      "boliswitch": {
+        "intent": "out_of_domain",
+        "slots": {},
+        "reason": "no domain intent ≥ threshold"
+      },
+      "naive": {
+        "intent": "out_of_domain",
+        "slots": {}
+      }
+    },
+    {
+      "id": 54,
+      "text": "Mujhe ek acha sa gaana sunao",
+      "tags": [
+        "ood"
+      ],
+      "cmi": 33.3,
+      "normalized": "mujhe ek acha sa gaana sunao",
+      "lid": "mujhe/UR ek/EN acha/UR sa/EN gaana/EN sunao/EN",
+      "gold": {
+        "intent": "out_of_domain",
+        "slots": {}
+      },
+      "boliswitch": {
+        "intent": "out_of_domain",
+        "slots": {},
+        "reason": "no domain intent ≥ threshold"
+      },
+      "naive": {
+        "intent": "out_of_domain",
+        "slots": {}
+      }
+    },
+    {
+      "id": 55,
+      "text": "kl meeting mein kya hua tha, scene kya tha",
+      "tags": [
+        "ood",
+        "spelling_drift"
+      ],
+      "cmi": 11.1,
+      "normalized": "kl→kal meeting mein kya hua tha scene kya tha",
+      "lid": "kal/UR meeting/EN mein/UR kya/UR hua/UR tha/UR scene/UR kya/UR tha/UR",
+      "gold": {
+        "intent": "out_of_domain",
+        "slots": {}
+      },
+      "boliswitch": {
+        "intent": "out_of_domain",
+        "slots": {},
+        "reason": "conversational guard: narrative marker without command cue"
+      },
+      "naive": {
+        "intent": "schedule_meeting",
+        "slots": {}
+      }
+    },
+    {
+      "id": 56,
+      "text": "Pizza order karna hai raat ko",
+      "tags": [
+        "ood"
+      ],
+      "cmi": 33.3,
+      "normalized": "pizza order karna hai raat ko",
+      "lid": "pizza/EN order/EN karna/UR hai/UR raat/UR ko/UR",
+      "gold": {
+        "intent": "out_of_domain",
+        "slots": {}
+      },
+      "boliswitch": {
+        "intent": "out_of_domain",
+        "slots": {},
+        "reason": "no domain intent ≥ threshold"
+      },
+      "naive": {
+        "intent": "out_of_domain",
+        "slots": {}
+      }
+    },
+    {
+      "id": 57,
+      "text": "What is the weather in Lahore today?",
+      "tags": [
+        "ood",
+        "english_control"
+      ],
+      "cmi": 0,
+      "normalized": "what is the weather in lahore today",
+      "lid": "what/EN is/EN the/EN weather/EN in/EN lahore/ENT today/EN",
+      "gold": {
+        "intent": "out_of_domain",
+        "slots": {}
+      },
+      "boliswitch": {
+        "intent": "out_of_domain",
+        "slots": {},
+        "reason": "no domain intent ≥ threshold"
+      },
+      "naive": {
+        "intent": "out_of_domain",
+        "slots": {}
+      }
+    },
+    {
+      "id": 58,
+      "text": "us flight wala scene yaad hai? bohat mazay aaye",
+      "tags": [
+        "ood"
+      ],
+      "cmi": 22.2,
+      "normalized": "us flight wala scene yaad hai bohat mazay aaye",
+      "lid": "us/EN flight/EN wala/UR scene/UR yaad/UR hai/UR bohat/UR mazay/UR aaye/UR",
+      "gold": {
+        "intent": "out_of_domain",
+        "slots": {}
+      },
+      "boliswitch": {
+        "intent": "out_of_domain",
+        "slots": {},
+        "reason": "conversational guard: narrative marker without command cue"
+      },
+      "naive": {
+        "intent": "flight_status",
+        "slots": {}
+      }
+    },
+    {
+      "id": 59,
+      "text": "Meri light si tabiyat kharab hai aaj",
+      "tags": [
+        "ood"
+      ],
+      "cmi": 42.9,
+      "normalized": "meri→mera light si tabiyat kharab hai aaj",
+      "lid": "mera/UR light/EN si/EN tabiyat/EN kharab/EN hai/UR aaj/UR",
+      "gold": {
+        "intent": "out_of_domain",
+        "slots": {}
+      },
+      "boliswitch": {
+        "intent": "out_of_domain",
+        "slots": {},
+        "reason": "conversational guard: narrative marker without command cue"
+      },
+      "naive": {
+        "intent": "smart_home",
+        "slots": {
+          "device": "light"
+        }
+      }
+    },
+    {
+      "id": 60,
+      "text": "Shukriya bhai, Allah hafiz",
+      "tags": [
+        "ood"
+      ],
+      "cmi": 0,
+      "normalized": "shukriya bhai allah hafiz",
+      "lid": "shukriya/UR bhai/UR allah/UR hafiz/UR",
+      "gold": {
+        "intent": "out_of_domain",
+        "slots": {}
+      },
+      "boliswitch": {
+        "intent": "out_of_domain",
+        "slots": {},
+        "reason": "no domain intent ≥ threshold"
+      },
+      "naive": {
+        "intent": "out_of_domain",
+        "slots": {}
+      }
+    }
+  ]
+}
