@@ -7,7 +7,7 @@ Built by **Hafiz Haider Ali** ([Hafiz-builds-ai](https://www.linkedin.com/in/haf
 ![AgentArena AI Demo](agentarena-demo.png)
 
 - **Grok Build Cloud Agent:** https://cursor.com/agents/bc-2bd5a6a0-840c-577a-a42c-af67085f81e1
-- **LinkedIn Post:** Pending publish (updated immediately after posting)
+- **LinkedIn Post:** https://www.linkedin.com/feed/update/urn:li:activity:7541390809066237954/
 
 ## Why Multi-Agent Debates Feel Slow in Production
 

@@ -16,6 +16,7 @@ Every folder is one experiment with its code, exact setup (hardware, model, data
 | 2026-12-21 | [EchoRadar AI — Real-Time Ultrasonic Doppler Gesture Radar (Speaker + Mic)](2026-12-21-echoradar-ai/) | Not posted yet |
 | 2026-12-21 | [SchemaHeal AI — Real-Time 5-Stage Self-Healing JSON & Tool-Call Agent](2026-12-21-schemaheal-ai/) | https://www.linkedin.com/feed/update/urn:li:activity:7540789785230151681/ |
 | 2026-12-22 | [TamperLens AI — Real-Time Visual Tamper & Spot-the-Difference CV Inspector](2026-12-22-tamperlens-ai/) | https://www.linkedin.com/feed/update/urn:li:activity:7541147394566938624/ |
+| 2026-12-23 | [AgentArena AI — Real-Time Multi-Agent Debate & Orchestration Arena](2026-12-23-agentarena-ai/) | https://www.linkedin.com/feed/update/urn:li:activity:7541390809066237954/ |
 
 Built by Hafiz Haider Ali, Junior AI Engineer @ AI Instant Labs and BS AI student.
 Also see: [ElderGuard, a real-time fall & inactivity alarm](https://github.com/Haider7800/elderguard-fall-inactivity-alert).
