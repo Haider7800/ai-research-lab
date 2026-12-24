@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Onset Clock — live EEG seizure onset</title>
+  <meta name="description" content="A research demo that replays public scalp EEG as a live stream and times how quickly a causal detector catches seizure onset.">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="banner" role="note">
+    Research demo only. Not a medical device, and not for diagnosis, monitoring patients, or treatment decisions.
+  </div>
+
+  <header class="top">
+    <div>
+      <p class="eyebrow">Hafiz-builds-ai · Brain AI</p>
+      <h1>Onset Clock</h1>
+      <p class="lede">A public EEG recording is replayed as if the samples were arriving now. The question is not “was there a seizure in this file?” It is “how many seconds after onset does the alarm fire, while the trace is still moving?”</p>
+    </div>
+    <div class="clock-card" id="clockCard">
+      <p class="clock-label" id="clockLabel">Annotation hidden</p>
+      <p class="clock-value" id="clockValue">—</p>
+      <p class="clock-sub" id="clockSub">The onset mark stays hidden until the stream reaches it.</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="controls" aria-label="Replay controls">
+      <label>
+        Recording
+        <select id="clipSelect"></select>
+      </label>
+      <div class="btn-row">
+        <button id="playBtn" type="button">Play live</button>
+        <button id="restartBtn" type="button" class="ghost">Restart</button>
+      </div>
+      <label>
+        Speed
+        <select id="speedSelect">
+          <option value="1">1× real time</option>
+          <option value="2">2×</option>
+          <option value="4" selected>4×</option>
+          <option value="8">8×</option>
+        </select>
+      </label>
+      <label class="sens">
+        Replay threshold
+        <input id="thrSlider" type="range" min="-1.5" max="1.5" step="0.1" value="0">
+        <span id="thrReadout">calibrated</span>
+      </label>
+    </section>
+
+    <section class="stage">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Live waveform</h2>
+          <p id="traceMeta">Loading recording…</p>
+        </div>
+        <canvas id="eegCanvas" width="1200" height="520" aria-label="Scrolling EEG waveform"></canvas>
+        <div class="chan-nav">
+          <button id="prevCh" type="button" class="ghost">Earlier channels</button>
+          <span id="chanRange"></span>
+          <button id="nextCh" type="button" class="ghost">Later channels</button>
+        </div>
+      </div>
+
+      <aside class="side">
+        <div class="alert" id="alertBox" hidden>
+          <p class="alert-kicker">Onset detector</p>
+          <p id="alertText">Alarm</p>
+        </div>
+        <div class="alert baseline-alert" id="baseAlert" hidden>
+          <p class="alert-kicker">Amplitude baseline</p>
+          <p id="baseAlertText">Alarm</p>
+        </div>
+
+        <div class="panel compact">
+          <h2>Running score</h2>
+          <canvas id="scoreCanvas" width="640" height="220" aria-label="Detector scores over the last half minute"></canvas>
+          <ul class="legend">
+            <li><i class="swatch onset"></i> Onset detector <b id="onsetNow">—</b></li>
+            <li><i class="swatch base"></i> Amplitude baseline <b id="baseNow">—</b></li>
+            <li><i class="swatch thr"></i> Threshold <b id="thrNow">—</b></li>
+          </ul>
+          <p class="hint" id="warmHint">The first 80 seconds warm up the causal baseline. No alarm can fire before that.</p>
+        </div>
+
+        <div class="panel compact">
+          <h2>Why the score moved</h2>
+          <p class="hint">Channels whose line length rose most against their own recent baseline. One extreme electrode is ignored by the onset score.</p>
+          <ol id="channelBars" class="bars"></ol>
+        </div>
+      </aside>
+    </section>
+
+    <section class="panel results">
+      <div class="panel-head">
+        <h2>Held-out measurement</h2>
+        <p>Thresholds were frozen on separate calibration files. These numbers are from 16 hours of held-out CHB-MIT recordings, scored hour by hour. A replay of a short clip can differ, because the clip restarts the causal filter.</p>
+      </div>
+      <div class="stat-grid" id="statGrid"></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Patient</th>
+              <th>Detector</th>
+              <th>Detected</th>
+              <th>Missed</th>
+              <th>Median delay</th>
+              <th>False alarms</th>
+              <th>FA / hour</th>
+            </tr>
+          </thead>
+          <tbody id="resultBody"></tbody>
+        </table>
+      </div>
+      <p class="hint" id="setupNote"></p>
+    </section>
+
+    <section class="panel notes">
+      <h2>What this is measuring</h2>
+      <div class="note-grid">
+        <article>
+          <h3>Causal only</h3>
+          <p>The bandpass, the 2-second window, and the baseline median use samples that have already arrived. The detector cannot see the annotated onset, and the page does not draw that mark until the playhead reaches it.</p>
+        </article>
+        <article>
+          <h3>Two alarms, one clock</h3>
+          <p>The onset detector looks for a sustained rise in line length, spread across channels, plus a rise in 3–12 Hz rhythm. The baseline only asks whether amplitude rose. Both must stay above threshold for 4 seconds.</p>
+        </article>
+        <article>
+          <h3>Honest limits</h3>
+          <p>This is a small held-out slice of one pediatric dataset, with patient-specific thresholds. It misses seizures, and on some patients it false-alarms often. It is a research replay, not a bedside monitor.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>EEG from the CHB-MIT Scalp EEG Database, PhysioNet, ODC-By v1.0. Guttag, 2010. doi:10.13026/C2K01R. Built by Hafiz Haider Ali.</p>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

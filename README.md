@@ -20,6 +20,7 @@ Every folder is one experiment with its code, exact setup (hardware, model, data
 | 2026-12-23 | [BoliSwitch AI — Real-Time Urdu-English Code-Switched Voice Command & Intent Router](2026-12-23-boliswitch-ai/) | [LinkedIn Post](https://www.linkedin.com/feed/update/urn:li:activity:7541511368856920065/) |
 | 2026-12-24 | [SketchFlow AI — Real-Time Whiteboard Sketch-to-Flowchart CV](2026-12-24-sketchflow-ai/) | [LinkedIn Post](https://www.linkedin.com/feed/update/urn:li:activity:7541752978123333633/) |
 | 2026-12-24 | [ToolGuard AI — Real-Time Agentic Prompt-Injection & Tool-Hijack Firewall](2026-12-24-toolguard-ai/) | [LinkedIn Post](https://www.linkedin.com/feed/update/urn:li:activity:7541873221051002880/) |
+| 2026-12-24 | [Onset Clock — Live EEG seizure-onset monitor](2026-12-24-onset-clock/) | Not posted yet |
 
 Built by Hafiz Haider Ali, Junior AI Engineer @ AI Instant Labs and BS AI student.
 Also see: [ElderGuard, a real-time fall & inactivity alarm](https://github.com/Haider7800/elderguard-fall-inactivity-alert).

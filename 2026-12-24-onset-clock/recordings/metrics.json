@@ -1,0 +1,1732 @@
+{
+  "dataset": "CHB-MIT Scalp EEG Database v1.0.0",
+  "license": "Open Data Commons Attribution License v1.0 (ODC-By)",
+  "source": "https://physionet.org/content/chbmit/1.0.0/",
+  "doi": "10.13026/C2K01R",
+  "sampling_hz": 256.0,
+  "method": {
+    "filter": "causal 2nd-order Butterworth bandpass, 1-25 Hz, SOS, initial state scaled by first sample",
+    "window_s": 2.0,
+    "hop_s": 0.25,
+    "baseline": "causal median of the previous 60 s, excluding the most recent 10 s",
+    "warmup_s": 80.0,
+    "persist_s": 4.0,
+    "refractory_s": 45.0,
+    "onset_score": "(focal line-length ratio - 1) + 1.2 * channel spread + 1.6 * max(rhythm rise, 0)",
+    "baseline_score": "median-channel RMS / causal baseline median RMS - 1",
+    "detection_window": "alarm time within [annotated onset, annotated end]",
+    "false_alarm": "alarm outside every [onset, end] and outside the 15 s after seizure end",
+    "threshold_rule": "patient-specific; chosen on calibration files only to detect the calibration seizure, then fewest false alarms, then higher threshold"
+  },
+  "split": {
+    "chb01": {
+      "cal_seizure": [
+        "chb01_03"
+      ],
+      "cal_quiet": [
+        "chb01_01"
+      ],
+      "test_seizure": [
+        "chb01_15",
+        "chb01_16"
+      ],
+      "test_quiet": [
+        "chb01_05",
+        "chb01_06"
+      ]
+    },
+    "chb03": {
+      "cal_seizure": [
+        "chb03_01"
+      ],
+      "cal_quiet": [
+        "chb03_05"
+      ],
+      "test_seizure": [
+        "chb03_03",
+        "chb03_04"
+      ],
+      "test_quiet": [
+        "chb03_06",
+        "chb03_07"
+      ]
+    },
+    "chb05": {
+      "cal_seizure": [
+        "chb05_06"
+      ],
+      "cal_quiet": [
+        "chb05_01"
+      ],
+      "test_seizure": [
+        "chb05_13",
+        "chb05_16"
+      ],
+      "test_quiet": [
+        "chb05_02",
+        "chb05_03"
+      ]
+    },
+    "chb08": {
+      "cal_seizure": [
+        "chb08_02"
+      ],
+      "cal_quiet": [
+        "chb08_03"
+      ],
+      "test_seizure": [
+        "chb08_05",
+        "chb08_11"
+      ],
+      "test_quiet": [
+        "chb08_04",
+        "chb08_10"
+      ]
+    }
+  },
+  "calibration": {
+    "chb01": {
+      "onset": {
+        "threshold": 4.5,
+        "detected": true,
+        "missed": 0,
+        "false_alarms": 0,
+        "median_delay_s": 18.25
+      },
+      "baseline": {
+        "threshold": 3.0,
+        "detected": true,
+        "missed": 0,
+        "false_alarms": 0,
+        "median_delay_s": 12.25
+      }
+    },
+    "chb03": {
+      "onset": {
+        "threshold": 5.0,
+        "detected": true,
+        "missed": 0,
+        "false_alarms": 4,
+        "median_delay_s": 9.5
+      },
+      "baseline": {
+        "threshold": 3.0,
+        "detected": true,
+        "missed": 0,
+        "false_alarms": 1,
+        "median_delay_s": 9.25
+      }
+    },
+    "chb05": {
+      "onset": {
+        "threshold": 3.6,
+        "detected": true,
+        "missed": 0,
+        "false_alarms": 3,
+        "median_delay_s": 11.25
+      },
+      "baseline": {
+        "threshold": 1.15,
+        "detected": true,
+        "missed": 0,
+        "false_alarms": 2,
+        "median_delay_s": 52.25
+      }
+    },
+    "chb08": {
+      "onset": {
+        "threshold": 4.1,
+        "detected": true,
+        "missed": 0,
+        "false_alarms": 1,
+        "median_delay_s": 17.0
+      },
+      "baseline": {
+        "threshold": 3.0,
+        "detected": true,
+        "missed": 0,
+        "false_alarms": 0,
+        "median_delay_s": 13.5
+      }
+    }
+  },
+  "thresholds": {
+    "chb01": {
+      "onset": 4.5,
+      "baseline": 3.0
+    },
+    "chb03": {
+      "onset": 5.0,
+      "baseline": 3.0
+    },
+    "chb05": {
+      "onset": 3.6,
+      "baseline": 1.15
+    },
+    "chb08": {
+      "onset": 4.1,
+      "baseline": 3.0
+    }
+  },
+  "test": {
+    "overall_onset": {
+      "seizures": 8,
+      "detected": 5,
+      "missed": 3,
+      "delays_s": [
+        20.0,
+        11.25,
+        16.25,
+        4.25,
+        10.0
+      ],
+      "median_delay_s": 11.25,
+      "mean_delay_s": 12.35,
+      "min_delay_s": 4.25,
+      "max_delay_s": 20.0,
+      "false_alarms": 34,
+      "hours": 16.0,
+      "false_alarms_per_hour": 2.125,
+      "files": [
+        {
+          "file": "chb01_15",
+          "duration_s": 3600.0,
+          "seizures": [
+            [
+              1732,
+              1772
+            ]
+          ],
+          "detections": [],
+          "missed": [
+            {
+              "onset": 1732,
+              "end": 1772
+            }
+          ],
+          "false_alarms": [],
+          "alarms": []
+        },
+        {
+          "file": "chb01_16",
+          "duration_s": 3600.0,
+          "seizures": [
+            [
+              1015,
+              1066
+            ]
+          ],
+          "detections": [
+            {
+              "onset": 1015,
+              "end": 1066,
+              "alarm": 1035.0,
+              "delay_s": 20.0
+            }
+          ],
+          "missed": [],
+          "false_alarms": [],
+          "alarms": [
+            1035.0
+          ]
+        },
+        {
+          "file": "chb01_05",
+          "duration_s": 3600.0,
+          "seizures": [],
+          "detections": [],
+          "missed": [],
+          "false_alarms": [],
+          "alarms": []
+        },
+        {
+          "file": "chb01_06",
+          "duration_s": 3600.0,
+          "seizures": [],
+          "detections": [],
+          "missed": [],
+          "false_alarms": [
+            2000.5
+          ],
+          "alarms": [
+            2000.5
+          ]
+        },
+        {
+          "file": "chb03_03",
+          "duration_s": 3600.0,
+          "seizures": [
+            [
+              432,
+              501
+            ]
+          ],
+          "detections": [
+            {
+              "onset": 432,
+              "end": 501,
+              "alarm": 443.25,
+              "delay_s": 11.25
+            }
+          ],
+          "missed": [],
+          "false_alarms": [
+            1403.0,
+            2985.25
+          ],
+          "alarms": [
+            443.25,
+            1403.0,
+            2985.25
+          ]
+        },
+        {
+          "file": "chb03_04",
+          "duration_s": 3600.0,
+          "seizures": [
+            [
+              2162,
+              2214
+            ]
+          ],
+          "detections": [
+            {
+              "onset": 2162,
+              "end": 2214,
+              "alarm": 2178.25,
+              "delay_s": 16.25
+            }
+          ],
+          "missed": [],
+          "false_alarms": [],
+          "alarms": [
+            2178.25
+          ]
+        },
+        {
+          "file": "chb03_06",
+          "duration_s": 3600.0,
+          "seizures": [],
+          "detections": [],
+          "missed": [],
+          "false_alarms": [],
+          "alarms": []
+        },
+        {
+          "file": "chb03_07",
+          "duration_s": 3600.0,
+          "seizures": [],
+          "detections": [],
+          "missed": [],
+          "false_alarms": [
+            209.0,
+            446.75,
+            2623.25
+          ],
+          "alarms": [
+            209.0,
+            446.75,
+            2623.25
+          ]
+        },
+        {
+          "file": "chb05_13",
+          "duration_s": 3600.0,
+          "seizures": [
+            [
+              1086,
+              1196
+            ]
+          ],
+          "detections": [
+            {
+              "onset": 1086,
+              "end": 1196,
+              "alarm": 1090.25,
+              "delay_s": 4.25
+            }
+          ],
+          "missed": [],
+          "false_alarms": [
+            497.75,
+            796.0,
+            1624.5,
+            1854.0,
+            2136.25,
+            2354.25,
+            3451.25
+          ],
+          "alarms": [
+            497.75,
+            796.0,
+            1090.25,
+            1624.5,
+            1854.0,
+            2136.25,
+            2354.25,
+            3451.25
+          ]
+        },
+        {
+          "file": "chb05_16",
+          "duration_s": 3600.0,
+          "seizures": [
+            [
+              2317,
+              2413
+            ]
+          ],
+          "detections": [
+            {
+              "onset": 2317,
+              "end": 2413,
+              "alarm": 2327.0,
+              "delay_s": 10.0
+            }
+          ],
+          "missed": [],
+          "false_alarms": [
+            89.75,
+            702.5,
+            1037.5,
+            1351.75,
+            1973.75,
+            2036.75,
+            2225.0,
+            2372.0
+          ],
+          "alarms": [
+            89.75,
+            702.5,
+            1037.5,
+            1351.75,
+            1973.75,
+            2036.75,
+            2225.0,
+            2327.0,
+            2372.0
+          ]
+        },
+        {
+          "file": "chb05_02",
+          "duration_s": 3600.0,
+          "seizures": [],
+          "detections": [],
+          "missed": [],
+          "false_alarms": [
+            199.0,
+            1308.75,
+            1953.75,
+            2254.5,
+            2463.5,
+            2732.5,
+            3240.5
+          ],
+          "alarms": [
+            199.0,
+            1308.75,
+            1953.75,
+            2254.5,
+            2463.5,
+            2732.5,
+            3240.5
+          ]
+        },
+        {
+          "file": "chb05_03",
+          "duration_s": 3600.0,
+          "seizures": [],
+          "detections": [],
+          "missed": [],
+          "false_alarms": [
+            150.75,
+            1869.5,
+            2297.5,
+            3223.0
+          ],
+          "alarms": [
+            150.75,
+            1869.5,
+            2297.5,
+            3223.0
+          ]
+        },
+        {
+          "file": "chb08_05",
+          "duration_s": 3600.0,
+          "seizures": [
+            [
+              2856,
+              3046
+            ]
+          ],
+          "detections": [],
+          "missed": [
+            {
+              "onset": 2856,
+              "end": 3046
+            }
+          ],
+          "false_alarms": [
+            3252.0
+          ],
+          "alarms": [
+            3252.0
+          ]
+        },
+        {
+          "file": "chb08_11",
+          "duration_s": 3600.0,
+          "seizures": [
+            [
+              2988,
+              3122
+            ]
+          ],
+          "detections": [],
+          "missed": [
+            {
+              "onset": 2988,
+              "end": 3122
+            }
+          ],
+          "false_alarms": [],
+          "alarms": []
+        },
+        {
+          "file": "chb08_04",
+          "duration_s": 3600.0,
+          "seizures": [],
+          "detections": [],
+          "missed": [],
+          "false_alarms": [
+            199.25
+          ],
+          "alarms": [
+            199.25
+          ]
+        },
+        {
+          "file": "chb08_10",
+          "duration_s": 3600.0,
+          "seizures": [],
+          "detections": [],
+          "missed": [],
+          "false_alarms": [],
+          "alarms": []
+        }
+      ]
+    },
+    "overall_baseline": {
+      "seizures": 8,
+      "detected": 3,
+      "missed": 5,
+      "delays_s": [
+        14.75,
+        11.0,
+        11.5
+      ],
+      "median_delay_s": 11.5,
+      "mean_delay_s": 12.417,
+      "min_delay_s": 11.0,
+      "max_delay_s": 14.75,
+      "false_alarms": 6,
+      "hours": 16.0,
+      "false_alarms_per_hour": 0.375,
+      "files": [
+        {
+          "file": "chb01_15",
+          "duration_s": 3600.0,
+          "seizures": [
+            [
+              1732,
+              1772
+            ]
+          ],
+          "detections": [],
+          "missed": [
+            {
+              "onset": 1732,
+              "end": 1772
+            }
+          ],
+          "false_alarms": [],
+          "alarms": []
+        },
+        {
+          "file": "chb01_16",
+          "duration_s": 3600.0,
+          "seizures": [
+            [
+              1015,
+              1066
+            ]
+          ],
+          "detections": [],
+          "missed": [
+            {
+              "onset": 1015,
+              "end": 1066
+            }
+          ],
+          "false_alarms": [],
+          "alarms": []
+        },
+        {
+          "file": "chb01_05",
+          "duration_s": 3600.0,
+          "seizures": [],
+          "detections": [],
+          "missed": [],
+          "false_alarms": [],
+          "alarms": []
+        },
+        {
+          "file": "chb01_06",
+          "duration_s": 3600.0,
+          "seizures": [],
+          "detections": [],
+          "missed": [],
+          "false_alarms": [],
+          "alarms": []
+        },
+        {
+          "file": "chb03_03",
+          "duration_s": 3600.0,
+          "seizures": [
+            [
+              432,
+              501
+            ]
+          ],
+          "detections": [
+            {
+              "onset": 432,
+              "end": 501,
+              "alarm": 446.75,
+              "delay_s": 14.75
+            }
+          ],
+          "missed": [],
+          "false_alarms": [
+            1402.0,
+            2987.25
+          ],
+          "alarms": [
+            446.75,
+            1402.0,
+            2987.25
+          ]
+        },
+        {
+          "file": "chb03_04",
+          "duration_s": 3600.0,
+          "seizures": [
+            [
+              2162,
+              2214
+            ]
+          ],
+          "detections": [],
+          "missed": [
+            {
+              "onset": 2162,
+              "end": 2214
+            }
+          ],
+          "false_alarms": [],
+          "alarms": []
+        },
+        {
+          "file": "chb03_06",
+          "duration_s": 3600.0,
+          "seizures": [],
+          "detections": [],
+          "missed": [],
+          "false_alarms": [],
+          "alarms": []
+        },
+        {
+          "file": "chb03_07",
+          "duration_s": 3600.0,
+          "seizures": [],
+          "detections": [],
+          "missed": [],
+          "false_alarms": [],
+          "alarms": []
+        },
+        {
+          "file": "chb05_13",
+          "duration_s": 3600.0,
+          "seizures": [
+            [
+              1086,
+              1196
+            ]
+          ],
+          "detections": [
+            {
+              "onset": 1086,
+              "end": 1196,
+              "alarm": 1097.0,
+              "delay_s": 11.0
+            }
+          ],
+          "missed": [],
+          "false_alarms": [
+            499.75,
+            3453.25
+          ],
+          "alarms": [
+            499.75,
+            1097.0,
+            3453.25
+          ]
+        },
+        {
+          "file": "chb05_16",
+          "duration_s": 3600.0,
+          "seizures": [
+            [
+              2317,
+              2413
+            ]
+          ],
+          "detections": [
+            {
+              "onset": 2317,
+              "end": 2413,
+              "alarm": 2328.5,
+              "delay_s": 11.5
+            }
+          ],
+          "missed": [],
+          "false_alarms": [
+            2373.5,
+            2483.5
+          ],
+          "alarms": [
+            2328.5,
+            2373.5,
+            2483.5
+          ]
+        },
+        {
+          "file": "chb05_02",
+          "duration_s": 3600.0,
+          "seizures": [],
+          "detections": [],
+          "missed": [],
+          "false_alarms": [],
+          "alarms": []
+        },
+        {
+          "file": "chb05_03",
+          "duration_s": 3600.0,
+          "seizures": [],
+          "detections": [],
+          "missed": [],
+          "false_alarms": [],
+          "alarms": []
+        },
+        {
+          "file": "chb08_05",
+          "duration_s": 3600.0,
+          "seizures": [
+            [
+              2856,
+              3046
+            ]
+          ],
+          "detections": [],
+          "missed": [
+            {
+              "onset": 2856,
+              "end": 3046
+            }
+          ],
+          "false_alarms": [],
+          "alarms": []
+        },
+        {
+          "file": "chb08_11",
+          "duration_s": 3600.0,
+          "seizures": [
+            [
+              2988,
+              3122
+            ]
+          ],
+          "detections": [],
+          "missed": [
+            {
+              "onset": 2988,
+              "end": 3122
+            }
+          ],
+          "false_alarms": [],
+          "alarms": []
+        },
+        {
+          "file": "chb08_04",
+          "duration_s": 3600.0,
+          "seizures": [],
+          "detections": [],
+          "missed": [],
+          "false_alarms": [],
+          "alarms": []
+        },
+        {
+          "file": "chb08_10",
+          "duration_s": 3600.0,
+          "seizures": [],
+          "detections": [],
+          "missed": [],
+          "false_alarms": [],
+          "alarms": []
+        }
+      ]
+    },
+    "by_patient": {
+      "chb01": {
+        "onset": {
+          "seizures": 2,
+          "detected": 1,
+          "missed": 1,
+          "delays_s": [
+            20.0
+          ],
+          "median_delay_s": 20.0,
+          "mean_delay_s": 20.0,
+          "min_delay_s": 20.0,
+          "max_delay_s": 20.0,
+          "false_alarms": 1,
+          "hours": 4.0,
+          "false_alarms_per_hour": 0.25,
+          "files": [
+            {
+              "file": "chb01_15",
+              "duration_s": 3600.0,
+              "seizures": [
+                [
+                  1732,
+                  1772
+                ]
+              ],
+              "detections": [],
+              "missed": [
+                {
+                  "onset": 1732,
+                  "end": 1772
+                }
+              ],
+              "false_alarms": [],
+              "alarms": []
+            },
+            {
+              "file": "chb01_16",
+              "duration_s": 3600.0,
+              "seizures": [
+                [
+                  1015,
+                  1066
+                ]
+              ],
+              "detections": [
+                {
+                  "onset": 1015,
+                  "end": 1066,
+                  "alarm": 1035.0,
+                  "delay_s": 20.0
+                }
+              ],
+              "missed": [],
+              "false_alarms": [],
+              "alarms": [
+                1035.0
+              ]
+            },
+            {
+              "file": "chb01_05",
+              "duration_s": 3600.0,
+              "seizures": [],
+              "detections": [],
+              "missed": [],
+              "false_alarms": [],
+              "alarms": []
+            },
+            {
+              "file": "chb01_06",
+              "duration_s": 3600.0,
+              "seizures": [],
+              "detections": [],
+              "missed": [],
+              "false_alarms": [
+                2000.5
+              ],
+              "alarms": [
+                2000.5
+              ]
+            }
+          ]
+        },
+        "baseline": {
+          "seizures": 2,
+          "detected": 0,
+          "missed": 2,
+          "delays_s": [],
+          "median_delay_s": null,
+          "mean_delay_s": null,
+          "min_delay_s": null,
+          "max_delay_s": null,
+          "false_alarms": 0,
+          "hours": 4.0,
+          "false_alarms_per_hour": 0.0,
+          "files": [
+            {
+              "file": "chb01_15",
+              "duration_s": 3600.0,
+              "seizures": [
+                [
+                  1732,
+                  1772
+                ]
+              ],
+              "detections": [],
+              "missed": [
+                {
+                  "onset": 1732,
+                  "end": 1772
+                }
+              ],
+              "false_alarms": [],
+              "alarms": []
+            },
+            {
+              "file": "chb01_16",
+              "duration_s": 3600.0,
+              "seizures": [
+                [
+                  1015,
+                  1066
+                ]
+              ],
+              "detections": [],
+              "missed": [
+                {
+                  "onset": 1015,
+                  "end": 1066
+                }
+              ],
+              "false_alarms": [],
+              "alarms": []
+            },
+            {
+              "file": "chb01_05",
+              "duration_s": 3600.0,
+              "seizures": [],
+              "detections": [],
+              "missed": [],
+              "false_alarms": [],
+              "alarms": []
+            },
+            {
+              "file": "chb01_06",
+              "duration_s": 3600.0,
+              "seizures": [],
+              "detections": [],
+              "missed": [],
+              "false_alarms": [],
+              "alarms": []
+            }
+          ]
+        }
+      },
+      "chb03": {
+        "onset": {
+          "seizures": 2,
+          "detected": 2,
+          "missed": 0,
+          "delays_s": [
+            11.25,
+            16.25
+          ],
+          "median_delay_s": 13.75,
+          "mean_delay_s": 13.75,
+          "min_delay_s": 11.25,
+          "max_delay_s": 16.25,
+          "false_alarms": 5,
+          "hours": 4.0,
+          "false_alarms_per_hour": 1.25,
+          "files": [
+            {
+              "file": "chb03_03",
+              "duration_s": 3600.0,
+              "seizures": [
+                [
+                  432,
+                  501
+                ]
+              ],
+              "detections": [
+                {
+                  "onset": 432,
+                  "end": 501,
+                  "alarm": 443.25,
+                  "delay_s": 11.25
+                }
+              ],
+              "missed": [],
+              "false_alarms": [
+                1403.0,
+                2985.25
+              ],
+              "alarms": [
+                443.25,
+                1403.0,
+                2985.25
+              ]
+            },
+            {
+              "file": "chb03_04",
+              "duration_s": 3600.0,
+              "seizures": [
+                [
+                  2162,
+                  2214
+                ]
+              ],
+              "detections": [
+                {
+                  "onset": 2162,
+                  "end": 2214,
+                  "alarm": 2178.25,
+                  "delay_s": 16.25
+                }
+              ],
+              "missed": [],
+              "false_alarms": [],
+              "alarms": [
+                2178.25
+              ]
+            },
+            {
+              "file": "chb03_06",
+              "duration_s": 3600.0,
+              "seizures": [],
+              "detections": [],
+              "missed": [],
+              "false_alarms": [],
+              "alarms": []
+            },
+            {
+              "file": "chb03_07",
+              "duration_s": 3600.0,
+              "seizures": [],
+              "detections": [],
+              "missed": [],
+              "false_alarms": [
+                209.0,
+                446.75,
+                2623.25
+              ],
+              "alarms": [
+                209.0,
+                446.75,
+                2623.25
+              ]
+            }
+          ]
+        },
+        "baseline": {
+          "seizures": 2,
+          "detected": 1,
+          "missed": 1,
+          "delays_s": [
+            14.75
+          ],
+          "median_delay_s": 14.75,
+          "mean_delay_s": 14.75,
+          "min_delay_s": 14.75,
+          "max_delay_s": 14.75,
+          "false_alarms": 2,
+          "hours": 4.0,
+          "false_alarms_per_hour": 0.5,
+          "files": [
+            {
+              "file": "chb03_03",
+              "duration_s": 3600.0,
+              "seizures": [
+                [
+                  432,
+                  501
+                ]
+              ],
+              "detections": [
+                {
+                  "onset": 432,
+                  "end": 501,
+                  "alarm": 446.75,
+                  "delay_s": 14.75
+                }
+              ],
+              "missed": [],
+              "false_alarms": [
+                1402.0,
+                2987.25
+              ],
+              "alarms": [
+                446.75,
+                1402.0,
+                2987.25
+              ]
+            },
+            {
+              "file": "chb03_04",
+              "duration_s": 3600.0,
+              "seizures": [
+                [
+                  2162,
+                  2214
+                ]
+              ],
+              "detections": [],
+              "missed": [
+                {
+                  "onset": 2162,
+                  "end": 2214
+                }
+              ],
+              "false_alarms": [],
+              "alarms": []
+            },
+            {
+              "file": "chb03_06",
+              "duration_s": 3600.0,
+              "seizures": [],
+              "detections": [],
+              "missed": [],
+              "false_alarms": [],
+              "alarms": []
+            },
+            {
+              "file": "chb03_07",
+              "duration_s": 3600.0,
+              "seizures": [],
+              "detections": [],
+              "missed": [],
+              "false_alarms": [],
+              "alarms": []
+            }
+          ]
+        }
+      },
+      "chb05": {
+        "onset": {
+          "seizures": 2,
+          "detected": 2,
+          "missed": 0,
+          "delays_s": [
+            4.25,
+            10.0
+          ],
+          "median_delay_s": 7.125,
+          "mean_delay_s": 7.125,
+          "min_delay_s": 4.25,
+          "max_delay_s": 10.0,
+          "false_alarms": 26,
+          "hours": 4.0,
+          "false_alarms_per_hour": 6.5,
+          "files": [
+            {
+              "file": "chb05_13",
+              "duration_s": 3600.0,
+              "seizures": [
+                [
+                  1086,
+                  1196
+                ]
+              ],
+              "detections": [
+                {
+                  "onset": 1086,
+                  "end": 1196,
+                  "alarm": 1090.25,
+                  "delay_s": 4.25
+                }
+              ],
+              "missed": [],
+              "false_alarms": [
+                497.75,
+                796.0,
+                1624.5,
+                1854.0,
+                2136.25,
+                2354.25,
+                3451.25
+              ],
+              "alarms": [
+                497.75,
+                796.0,
+                1090.25,
+                1624.5,
+                1854.0,
+                2136.25,
+                2354.25,
+                3451.25
+              ]
+            },
+            {
+              "file": "chb05_16",
+              "duration_s": 3600.0,
+              "seizures": [
+                [
+                  2317,
+                  2413
+                ]
+              ],
+              "detections": [
+                {
+                  "onset": 2317,
+                  "end": 2413,
+                  "alarm": 2327.0,
+                  "delay_s": 10.0
+                }
+              ],
+              "missed": [],
+              "false_alarms": [
+                89.75,
+                702.5,
+                1037.5,
+                1351.75,
+                1973.75,
+                2036.75,
+                2225.0,
+                2372.0
+              ],
+              "alarms": [
+                89.75,
+                702.5,
+                1037.5,
+                1351.75,
+                1973.75,
+                2036.75,
+                2225.0,
+                2327.0,
+                2372.0
+              ]
+            },
+            {
+              "file": "chb05_02",
+              "duration_s": 3600.0,
+              "seizures": [],
+              "detections": [],
+              "missed": [],
+              "false_alarms": [
+                199.0,
+                1308.75,
+                1953.75,
+                2254.5,
+                2463.5,
+                2732.5,
+                3240.5
+              ],
+              "alarms": [
+                199.0,
+                1308.75,
+                1953.75,
+                2254.5,
+                2463.5,
+                2732.5,
+                3240.5
+              ]
+            },
+            {
+              "file": "chb05_03",
+              "duration_s": 3600.0,
+              "seizures": [],
+              "detections": [],
+              "missed": [],
+              "false_alarms": [
+                150.75,
+                1869.5,
+                2297.5,
+                3223.0
+              ],
+              "alarms": [
+                150.75,
+                1869.5,
+                2297.5,
+                3223.0
+              ]
+            }
+          ]
+        },
+        "baseline": {
+          "seizures": 2,
+          "detected": 2,
+          "missed": 0,
+          "delays_s": [
+            11.0,
+            11.5
+          ],
+          "median_delay_s": 11.25,
+          "mean_delay_s": 11.25,
+          "min_delay_s": 11.0,
+          "max_delay_s": 11.5,
+          "false_alarms": 4,
+          "hours": 4.0,
+          "false_alarms_per_hour": 1.0,
+          "files": [
+            {
+              "file": "chb05_13",
+              "duration_s": 3600.0,
+              "seizures": [
+                [
+                  1086,
+                  1196
+                ]
+              ],
+              "detections": [
+                {
+                  "onset": 1086,
+                  "end": 1196,
+                  "alarm": 1097.0,
+                  "delay_s": 11.0
+                }
+              ],
+              "missed": [],
+              "false_alarms": [
+                499.75,
+                3453.25
+              ],
+              "alarms": [
+                499.75,
+                1097.0,
+                3453.25
+              ]
+            },
+            {
+              "file": "chb05_16",
+              "duration_s": 3600.0,
+              "seizures": [
+                [
+                  2317,
+                  2413
+                ]
+              ],
+              "detections": [
+                {
+                  "onset": 2317,
+                  "end": 2413,
+                  "alarm": 2328.5,
+                  "delay_s": 11.5
+                }
+              ],
+              "missed": [],
+              "false_alarms": [
+                2373.5,
+                2483.5
+              ],
+              "alarms": [
+                2328.5,
+                2373.5,
+                2483.5
+              ]
+            },
+            {
+              "file": "chb05_02",
+              "duration_s": 3600.0,
+              "seizures": [],
+              "detections": [],
+              "missed": [],
+              "false_alarms": [],
+              "alarms": []
+            },
+            {
+              "file": "chb05_03",
+              "duration_s": 3600.0,
+              "seizures": [],
+              "detections": [],
+              "missed": [],
+              "false_alarms": [],
+              "alarms": []
+            }
+          ]
+        }
+      },
+      "chb08": {
+        "onset": {
+          "seizures": 2,
+          "detected": 0,
+          "missed": 2,
+          "delays_s": [],
+          "median_delay_s": null,
+          "mean_delay_s": null,
+          "min_delay_s": null,
+          "max_delay_s": null,
+          "false_alarms": 2,
+          "hours": 4.0,
+          "false_alarms_per_hour": 0.5,
+          "files": [
+            {
+              "file": "chb08_05",
+              "duration_s": 3600.0,
+              "seizures": [
+                [
+                  2856,
+                  3046
+                ]
+              ],
+              "detections": [],
+              "missed": [
+                {
+                  "onset": 2856,
+                  "end": 3046
+                }
+              ],
+              "false_alarms": [
+                3252.0
+              ],
+              "alarms": [
+                3252.0
+              ]
+            },
+            {
+              "file": "chb08_11",
+              "duration_s": 3600.0,
+              "seizures": [
+                [
+                  2988,
+                  3122
+                ]
+              ],
+              "detections": [],
+              "missed": [
+                {
+                  "onset": 2988,
+                  "end": 3122
+                }
+              ],
+              "false_alarms": [],
+              "alarms": []
+            },
+            {
+              "file": "chb08_04",
+              "duration_s": 3600.0,
+              "seizures": [],
+              "detections": [],
+              "missed": [],
+              "false_alarms": [
+                199.25
+              ],
+              "alarms": [
+                199.25
+              ]
+            },
+            {
+              "file": "chb08_10",
+              "duration_s": 3600.0,
+              "seizures": [],
+              "detections": [],
+              "missed": [],
+              "false_alarms": [],
+              "alarms": []
+            }
+          ]
+        },
+        "baseline": {
+          "seizures": 2,
+          "detected": 0,
+          "missed": 2,
+          "delays_s": [],
+          "median_delay_s": null,
+          "mean_delay_s": null,
+          "min_delay_s": null,
+          "max_delay_s": null,
+          "false_alarms": 0,
+          "hours": 4.0,
+          "false_alarms_per_hour": 0.0,
+          "files": [
+            {
+              "file": "chb08_05",
+              "duration_s": 3600.0,
+              "seizures": [
+                [
+                  2856,
+                  3046
+                ]
+              ],
+              "detections": [],
+              "missed": [
+                {
+                  "onset": 2856,
+                  "end": 3046
+                }
+              ],
+              "false_alarms": [],
+              "alarms": []
+            },
+            {
+              "file": "chb08_11",
+              "duration_s": 3600.0,
+              "seizures": [
+                [
+                  2988,
+                  3122
+                ]
+              ],
+              "detections": [],
+              "missed": [
+                {
+                  "onset": 2988,
+                  "end": 3122
+                }
+              ],
+              "false_alarms": [],
+              "alarms": []
+            },
+            {
+              "file": "chb08_04",
+              "duration_s": 3600.0,
+              "seizures": [],
+              "detections": [],
+              "missed": [],
+              "false_alarms": [],
+              "alarms": []
+            },
+            {
+              "file": "chb08_10",
+              "duration_s": 3600.0,
+              "seizures": [],
+              "detections": [],
+              "missed": [],
+              "false_alarms": [],
+              "alarms": []
+            }
+          ]
+        }
+      }
+    }
+  },
+  "clips": [
+    {
+      "id": "chb01_15_onset",
+      "patient": "chb01",
+      "source_file": "chb01_15",
+      "channels": [
+        "FP1-F7",
+        "F7-T7",
+        "T7-P7",
+        "P7-O1",
+        "FP1-F3",
+        "F3-C3",
+        "C3-P3",
+        "P3-O1",
+        "FP2-F4",
+        "F4-C4",
+        "C4-P4",
+        "P4-O2",
+        "FP2-F8",
+        "F8-T8",
+        "T8-P8",
+        "P8-O2",
+        "FZ-CZ",
+        "CZ-PZ",
+        "P7-T7",
+        "T7-FT9",
+        "FT9-FT10",
+        "FT10-T8"
+      ],
+      "fs": 256.0,
+      "samples": 42240,
+      "source_start_s": 1632.0,
+      "duration_s": 165.0,
+      "seizure_onset_s": 100.0,
+      "seizure_end_s": 140.0,
+      "onset_threshold": 4.5,
+      "baseline_threshold": 3.0,
+      "clipped_samples": 0,
+      "binary": "chb01_15_onset.i16",
+      "kind": "seizure"
+    },
+    {
+      "id": "chb03_04_onset",
+      "patient": "chb03",
+      "source_file": "chb03_04",
+      "channels": [
+        "FP1-F7",
+        "F7-T7",
+        "T7-P7",
+        "P7-O1",
+        "FP1-F3",
+        "F3-C3",
+        "C3-P3",
+        "P3-O1",
+        "FP2-F4",
+        "F4-C4",
+        "C4-P4",
+        "P4-O2",
+        "FP2-F8",
+        "F8-T8",
+        "T8-P8",
+        "P8-O2",
+        "FZ-CZ",
+        "CZ-PZ",
+        "P7-T7",
+        "T7-FT9",
+        "FT9-FT10",
+        "FT10-T8"
+      ],
+      "fs": 256.0,
+      "samples": 45312,
+      "source_start_s": 2062.0,
+      "duration_s": 177.0,
+      "seizure_onset_s": 100.0,
+      "seizure_end_s": 152.0,
+      "onset_threshold": 5.0,
+      "baseline_threshold": 3.0,
+      "clipped_samples": 0,
+      "binary": "chb03_04_onset.i16",
+      "kind": "seizure"
+    },
+    {
+      "id": "chb05_13_onset",
+      "patient": "chb05",
+      "source_file": "chb05_13",
+      "channels": [
+        "FP1-F7",
+        "F7-T7",
+        "T7-P7",
+        "P7-O1",
+        "FP1-F3",
+        "F3-C3",
+        "C3-P3",
+        "P3-O1",
+        "FP2-F4",
+        "F4-C4",
+        "C4-P4",
+        "P4-O2",
+        "FP2-F8",
+        "F8-T8",
+        "T8-P8",
+        "P8-O2",
+        "FZ-CZ",
+        "CZ-PZ",
+        "P7-T7",
+        "T7-FT9",
+        "FT9-FT10",
+        "FT10-T8"
+      ],
+      "fs": 256.0,
+      "samples": 60160,
+      "source_start_s": 986.0,
+      "duration_s": 235.0,
+      "seizure_onset_s": 100.0,
+      "seizure_end_s": 210.0,
+      "onset_threshold": 3.6,
+      "baseline_threshold": 1.15,
+      "clipped_samples": 0,
+      "binary": "chb05_13_onset.i16",
+      "kind": "seizure"
+    },
+    {
+      "id": "chb08_05_onset",
+      "patient": "chb08",
+      "source_file": "chb08_05",
+      "channels": [
+        "FP1-F7",
+        "F7-T7",
+        "T7-P7",
+        "P7-O1",
+        "FP1-F3",
+        "F3-C3",
+        "C3-P3",
+        "P3-O1",
+        "FP2-F4",
+        "F4-C4",
+        "C4-P4",
+        "P4-O2",
+        "FP2-F8",
+        "F8-T8",
+        "T8-P8",
+        "P8-O2",
+        "FZ-CZ",
+        "CZ-PZ",
+        "P7-T7",
+        "T7-FT9",
+        "FT9-FT10",
+        "FT10-T8"
+      ],
+      "fs": 256.0,
+      "samples": 80640,
+      "source_start_s": 2756.0,
+      "duration_s": 315.0,
+      "seizure_onset_s": 100.0,
+      "seizure_end_s": 290.0,
+      "onset_threshold": 4.1,
+      "baseline_threshold": 3.0,
+      "clipped_samples": 0,
+      "binary": "chb08_05_onset.i16",
+      "kind": "seizure"
+    },
+    {
+      "id": "chb01_05_quiet",
+      "patient": "chb01",
+      "source_file": "chb01_05",
+      "channels": [
+        "FP1-F7",
+        "F7-T7",
+        "T7-P7",
+        "P7-O1",
+        "FP1-F3",
+        "F3-C3",
+        "C3-P3",
+        "P3-O1",
+        "FP2-F4",
+        "F4-C4",
+        "C4-P4",
+        "P4-O2",
+        "FP2-F8",
+        "F8-T8",
+        "T8-P8",
+        "P8-O2",
+        "FZ-CZ",
+        "CZ-PZ",
+        "P7-T7",
+        "T7-FT9",
+        "FT9-FT10",
+        "FT10-T8"
+      ],
+      "fs": 256.0,
+      "samples": 46080,
+      "source_start_s": 600.0,
+      "duration_s": 180.0,
+      "seizure_onset_s": null,
+      "seizure_end_s": null,
+      "onset_threshold": 4.5,
+      "baseline_threshold": 3.0,
+      "clipped_samples": 0,
+      "binary": "chb01_05_quiet.i16",
+      "kind": "quiet"
+    }
+  ],
+  "sos": [
+    [
+      0.060498507630940584,
+      0.12099701526188117,
+      0.060498507630940584,
+      1.0,
+      -1.2037063694602126,
+      0.4512006351176632
+    ],
+    [
+      1.0,
+      -2.0,
+      1.0,
+      1.0,
+      -1.965467962294757,
+      0.9661054624417039
+    ]
+  ]
+}
