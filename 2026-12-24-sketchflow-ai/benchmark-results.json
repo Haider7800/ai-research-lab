@@ -1,0 +1,638 @@
+{
+  "benchmark": "SketchFlow AI — Naive Global Threshold vs SketchFlow 4-Stage CV",
+  "generatedAt": "2026-12-24T06:31:06.523Z",
+  "frame": {
+    "width": 480,
+    "height": 320,
+    "format": "RGBA Uint8ClampedArray"
+  },
+  "runtime": {
+    "node": "v24.24.0",
+    "cpu": "Intel(R) Xeon(R) Processor",
+    "platform": "linux"
+  },
+  "protocol": {
+    "scenes": [
+      {
+        "id": "auth-jwt",
+        "name": "Auth & JWT Refresh",
+        "artefact": "Diagonal shadow gradient",
+        "seed": 1011,
+        "gtNodes": 5,
+        "gtEdges": 5
+      },
+      {
+        "id": "rag",
+        "name": "RAG Retrieval Pipeline",
+        "artefact": "Top-left glare + dim bottom corner",
+        "seed": 2022,
+        "gtNodes": 5,
+        "gtEdges": 4
+      },
+      {
+        "id": "cicd",
+        "name": "CI/CD Canary Rollout",
+        "artefact": "Warm uneven vignette",
+        "seed": 3033,
+        "gtNodes": 5,
+        "gtEdges": 5
+      },
+      {
+        "id": "payment",
+        "name": "Payment Retry + DLQ",
+        "artefact": "Faded dry-erase marker",
+        "seed": 4044,
+        "gtNodes": 5,
+        "gtEdges": 5
+      },
+      {
+        "id": "incident",
+        "name": "Incident Triage Flow",
+        "artefact": "Dual-lamp shadow + whiteboard specks",
+        "seed": 5055,
+        "gtNodes": 6,
+        "gtEdges": 6
+      }
+    ],
+    "warmRunsPerScene": 120,
+    "warmupRuns": 20,
+    "timedRunsPerPipeline": 600,
+    "matching": "Greedy one-to-one GT<->detection matching by bounding-box IoU >= 0.3",
+    "shapeAccuracy": "GT nodes matched to a detection with the correct shape type / total GT nodes",
+    "shapeF1": "Harmonic mean of (correct-type detections / all detections) and (correct-type GT nodes / GT nodes)",
+    "falseBlobs": "Detected node candidates that do not match any GT node (shadow/glare blobs, merged regions, loop artefacts)",
+    "arrowAccuracy": "GT directed edges whose source->target pair is recovered with the correct direction / total GT directed edges",
+    "note": "All numbers are computed from the actual pixel-level pipelines run on the procedurally rendered 480x320 scenes."
+  },
+  "stageNames": {
+    "naive": {
+      "binarize": "Otsu global threshold",
+      "morph": "Connected components",
+      "classify": "BBox aspect-ratio classify",
+      "graph": "Reading-order edges"
+    },
+    "sketchflow": {
+      "binarize": "Stage 1 Integral binarize (Bradley-Roth)",
+      "morph": "Stage 2 Morph close + CCL + holes",
+      "classify": "Stage 3 RDP shape classify",
+      "graph": "Stage 4 Arrowhead + graph"
+    }
+  },
+  "accuracy": {
+    "naive": {
+      "gtNodes": 26,
+      "detectedNodes": 15,
+      "matchedNodes": 9,
+      "correctShapes": 2,
+      "shapeAccuracy": 0.077,
+      "shapePrecision": 0.133,
+      "shapeRecall": 0.077,
+      "shapeF1": 0.098,
+      "falseBlobs": 6,
+      "gtEdges": 25,
+      "detectedEdges": 5,
+      "correctDirectedEdges": 0,
+      "arrowAccuracy": 0,
+      "undirectedEdgeRecall": 0,
+      "perType": {
+        "terminal": {
+          "gt": 7,
+          "correct": 1
+        },
+        "io": {
+          "gt": 4,
+          "correct": 1
+        },
+        "decision": {
+          "gt": 5,
+          "correct": 0
+        },
+        "process": {
+          "gt": 10,
+          "correct": 0
+        }
+      }
+    },
+    "sketchflow": {
+      "gtNodes": 26,
+      "detectedNodes": 26,
+      "matchedNodes": 26,
+      "correctShapes": 26,
+      "shapeAccuracy": 1,
+      "shapePrecision": 1,
+      "shapeRecall": 1,
+      "shapeF1": 1,
+      "falseBlobs": 0,
+      "gtEdges": 25,
+      "detectedEdges": 25,
+      "correctDirectedEdges": 25,
+      "arrowAccuracy": 1,
+      "undirectedEdgeRecall": 1,
+      "perType": {
+        "terminal": {
+          "gt": 7,
+          "correct": 7
+        },
+        "io": {
+          "gt": 4,
+          "correct": 4
+        },
+        "decision": {
+          "gt": 5,
+          "correct": 5
+        },
+        "process": {
+          "gt": 10,
+          "correct": 10
+        }
+      }
+    }
+  },
+  "perScene": {
+    "naive": [
+      {
+        "scene": "auth-jwt",
+        "gtNodes": 5,
+        "detectedNodes": 3,
+        "matchedNodes": 2,
+        "correctShapes": 1,
+        "shapeAccuracy": 0.2,
+        "shapePrecision": 0.333,
+        "shapeRecall": 0.2,
+        "shapeF1": 0.25,
+        "falseBlobs": 1,
+        "gtEdges": 5,
+        "detectedEdges": 1,
+        "correctDirectedEdges": 0,
+        "arrowAccuracy": 0,
+        "undirectedEdgeRecall": 0,
+        "perType": {
+          "terminal": {
+            "gt": 1,
+            "correct": 0
+          },
+          "io": {
+            "gt": 1,
+            "correct": 1
+          },
+          "decision": {
+            "gt": 1,
+            "correct": 0
+          },
+          "process": {
+            "gt": 2,
+            "correct": 0
+          }
+        },
+        "confusion": [
+          "start(terminal)->io",
+          "check(decision)->missed",
+          "api(process)->missed",
+          "refresh(process)->missed"
+        ]
+      },
+      {
+        "scene": "rag",
+        "gtNodes": 5,
+        "detectedNodes": 3,
+        "matchedNodes": 2,
+        "correctShapes": 0,
+        "shapeAccuracy": 0,
+        "shapePrecision": 0,
+        "shapeRecall": 0,
+        "shapeF1": 0,
+        "falseBlobs": 1,
+        "gtEdges": 4,
+        "detectedEdges": 1,
+        "correctDirectedEdges": 0,
+        "arrowAccuracy": 0,
+        "undirectedEdgeRecall": 0,
+        "perType": {
+          "io": {
+            "gt": 1,
+            "correct": 0
+          },
+          "process": {
+            "gt": 2,
+            "correct": 0
+          },
+          "decision": {
+            "gt": 1,
+            "correct": 0
+          },
+          "terminal": {
+            "gt": 1,
+            "correct": 0
+          }
+        },
+        "confusion": [
+          "query(io)->terminal",
+          "embed(process)->io",
+          "search(process)->missed",
+          "score(decision)->missed",
+          "answer(terminal)->missed"
+        ]
+      },
+      {
+        "scene": "cicd",
+        "gtNodes": 5,
+        "detectedNodes": 2,
+        "matchedNodes": 0,
+        "correctShapes": 0,
+        "shapeAccuracy": 0,
+        "shapePrecision": 0,
+        "shapeRecall": 0,
+        "shapeF1": 0,
+        "falseBlobs": 2,
+        "gtEdges": 5,
+        "detectedEdges": 0,
+        "correctDirectedEdges": 0,
+        "arrowAccuracy": 0,
+        "undirectedEdgeRecall": 0,
+        "perType": {
+          "terminal": {
+            "gt": 2,
+            "correct": 0
+          },
+          "process": {
+            "gt": 2,
+            "correct": 0
+          },
+          "decision": {
+            "gt": 1,
+            "correct": 0
+          }
+        },
+        "confusion": [
+          "push(terminal)->missed",
+          "build(process)->missed",
+          "tests(decision)->missed",
+          "canary(process)->missed",
+          "promote(terminal)->missed"
+        ]
+      },
+      {
+        "scene": "payment",
+        "gtNodes": 5,
+        "detectedNodes": 3,
+        "matchedNodes": 2,
+        "correctShapes": 0,
+        "shapeAccuracy": 0,
+        "shapePrecision": 0,
+        "shapeRecall": 0,
+        "shapeF1": 0,
+        "falseBlobs": 1,
+        "gtEdges": 5,
+        "detectedEdges": 2,
+        "correctDirectedEdges": 0,
+        "arrowAccuracy": 0,
+        "undirectedEdgeRecall": 0,
+        "perType": {
+          "io": {
+            "gt": 1,
+            "correct": 0
+          },
+          "process": {
+            "gt": 2,
+            "correct": 0
+          },
+          "decision": {
+            "gt": 1,
+            "correct": 0
+          },
+          "terminal": {
+            "gt": 1,
+            "correct": 0
+          }
+        },
+        "confusion": [
+          "pay(io)->terminal",
+          "charge(process)->missed",
+          "ok(decision)->missed",
+          "done(terminal)->missed",
+          "dlq(process)->io"
+        ]
+      },
+      {
+        "scene": "incident",
+        "gtNodes": 6,
+        "detectedNodes": 4,
+        "matchedNodes": 3,
+        "correctShapes": 1,
+        "shapeAccuracy": 0.167,
+        "shapePrecision": 0.25,
+        "shapeRecall": 0.167,
+        "shapeF1": 0.2,
+        "falseBlobs": 1,
+        "gtEdges": 6,
+        "detectedEdges": 1,
+        "correctDirectedEdges": 0,
+        "arrowAccuracy": 0,
+        "undirectedEdgeRecall": 0,
+        "perType": {
+          "terminal": {
+            "gt": 2,
+            "correct": 1
+          },
+          "process": {
+            "gt": 2,
+            "correct": 0
+          },
+          "decision": {
+            "gt": 1,
+            "correct": 0
+          },
+          "io": {
+            "gt": 1,
+            "correct": 0
+          }
+        },
+        "confusion": [
+          "alert(terminal)->io",
+          "triage(process)->missed",
+          "sev(decision)->missed",
+          "page(process)->io",
+          "ticket(io)->missed"
+        ]
+      }
+    ],
+    "sketchflow": [
+      {
+        "scene": "auth-jwt",
+        "gtNodes": 5,
+        "detectedNodes": 5,
+        "matchedNodes": 5,
+        "correctShapes": 5,
+        "shapeAccuracy": 1,
+        "shapePrecision": 1,
+        "shapeRecall": 1,
+        "shapeF1": 1,
+        "falseBlobs": 0,
+        "gtEdges": 5,
+        "detectedEdges": 5,
+        "correctDirectedEdges": 5,
+        "arrowAccuracy": 1,
+        "undirectedEdgeRecall": 1,
+        "perType": {
+          "terminal": {
+            "gt": 1,
+            "correct": 1
+          },
+          "io": {
+            "gt": 1,
+            "correct": 1
+          },
+          "decision": {
+            "gt": 1,
+            "correct": 1
+          },
+          "process": {
+            "gt": 2,
+            "correct": 2
+          }
+        },
+        "confusion": []
+      },
+      {
+        "scene": "rag",
+        "gtNodes": 5,
+        "detectedNodes": 5,
+        "matchedNodes": 5,
+        "correctShapes": 5,
+        "shapeAccuracy": 1,
+        "shapePrecision": 1,
+        "shapeRecall": 1,
+        "shapeF1": 1,
+        "falseBlobs": 0,
+        "gtEdges": 4,
+        "detectedEdges": 4,
+        "correctDirectedEdges": 4,
+        "arrowAccuracy": 1,
+        "undirectedEdgeRecall": 1,
+        "perType": {
+          "io": {
+            "gt": 1,
+            "correct": 1
+          },
+          "process": {
+            "gt": 2,
+            "correct": 2
+          },
+          "decision": {
+            "gt": 1,
+            "correct": 1
+          },
+          "terminal": {
+            "gt": 1,
+            "correct": 1
+          }
+        },
+        "confusion": []
+      },
+      {
+        "scene": "cicd",
+        "gtNodes": 5,
+        "detectedNodes": 5,
+        "matchedNodes": 5,
+        "correctShapes": 5,
+        "shapeAccuracy": 1,
+        "shapePrecision": 1,
+        "shapeRecall": 1,
+        "shapeF1": 1,
+        "falseBlobs": 0,
+        "gtEdges": 5,
+        "detectedEdges": 5,
+        "correctDirectedEdges": 5,
+        "arrowAccuracy": 1,
+        "undirectedEdgeRecall": 1,
+        "perType": {
+          "terminal": {
+            "gt": 2,
+            "correct": 2
+          },
+          "process": {
+            "gt": 2,
+            "correct": 2
+          },
+          "decision": {
+            "gt": 1,
+            "correct": 1
+          }
+        },
+        "confusion": []
+      },
+      {
+        "scene": "payment",
+        "gtNodes": 5,
+        "detectedNodes": 5,
+        "matchedNodes": 5,
+        "correctShapes": 5,
+        "shapeAccuracy": 1,
+        "shapePrecision": 1,
+        "shapeRecall": 1,
+        "shapeF1": 1,
+        "falseBlobs": 0,
+        "gtEdges": 5,
+        "detectedEdges": 5,
+        "correctDirectedEdges": 5,
+        "arrowAccuracy": 1,
+        "undirectedEdgeRecall": 1,
+        "perType": {
+          "io": {
+            "gt": 1,
+            "correct": 1
+          },
+          "process": {
+            "gt": 2,
+            "correct": 2
+          },
+          "decision": {
+            "gt": 1,
+            "correct": 1
+          },
+          "terminal": {
+            "gt": 1,
+            "correct": 1
+          }
+        },
+        "confusion": []
+      },
+      {
+        "scene": "incident",
+        "gtNodes": 6,
+        "detectedNodes": 6,
+        "matchedNodes": 6,
+        "correctShapes": 6,
+        "shapeAccuracy": 1,
+        "shapePrecision": 1,
+        "shapeRecall": 1,
+        "shapeF1": 1,
+        "falseBlobs": 0,
+        "gtEdges": 6,
+        "detectedEdges": 6,
+        "correctDirectedEdges": 6,
+        "arrowAccuracy": 1,
+        "undirectedEdgeRecall": 1,
+        "perType": {
+          "terminal": {
+            "gt": 2,
+            "correct": 2
+          },
+          "process": {
+            "gt": 2,
+            "correct": 2
+          },
+          "decision": {
+            "gt": 1,
+            "correct": 1
+          },
+          "io": {
+            "gt": 1,
+            "correct": 1
+          }
+        },
+        "confusion": []
+      }
+    ]
+  },
+  "latency": {
+    "naive": {
+      "timedRuns": 600,
+      "stages": {
+        "binarize": {
+          "avg": 1.5,
+          "p50": 1.345,
+          "p95": 2.1,
+          "min": 1.185,
+          "max": 5.141
+        },
+        "morph": {
+          "avg": 3.116,
+          "p50": 3.147,
+          "p95": 4.348,
+          "min": 1.993,
+          "max": 5.884
+        },
+        "classify": {
+          "avg": 0.006,
+          "p50": 0.006,
+          "p95": 0.01,
+          "min": 0.004,
+          "max": 0.034
+        },
+        "graph": {
+          "avg": 0.027,
+          "p50": 0.025,
+          "p95": 0.044,
+          "min": 0.011,
+          "max": 0.151
+        }
+      },
+      "totalMs": {
+        "avg": 4.677,
+        "p50": 4.708,
+        "p95": 6.283,
+        "min": 3.39,
+        "max": 8.111
+      },
+      "fpsFromAvg": 213.81,
+      "fpsFromP50": 212.4,
+      "perSceneAvgMs": {
+        "auth-jwt": 4.503,
+        "rag": 4.992,
+        "cicd": 5.265,
+        "payment": 4.948,
+        "incident": 3.678
+      }
+    },
+    "sketchflow": {
+      "timedRuns": 600,
+      "stages": {
+        "binarize": {
+          "avg": 1.753,
+          "p50": 1.656,
+          "p95": 2.338,
+          "min": 1.566,
+          "max": 5.138
+        },
+        "morph": {
+          "avg": 8.181,
+          "p50": 7.86,
+          "p95": 10.376,
+          "min": 7.297,
+          "max": 14.048
+        },
+        "classify": {
+          "avg": 2.461,
+          "p50": 2.223,
+          "p95": 3.845,
+          "min": 1.914,
+          "max": 7.599
+        },
+        "graph": {
+          "avg": 4.061,
+          "p50": 3.81,
+          "p95": 5.83,
+          "min": 2.628,
+          "max": 11.294
+        }
+      },
+      "totalMs": {
+        "avg": 16.506,
+        "p50": 15.627,
+        "p95": 22.804,
+        "min": 13.809,
+        "max": 25.986
+      },
+      "fpsFromAvg": 60.58,
+      "fpsFromP50": 63.99,
+      "perSceneAvgMs": {
+        "auth-jwt": 16.605,
+        "rag": 15.53,
+        "cicd": 16.702,
+        "payment": 16.101,
+        "incident": 17.593
+      }
+    }
+  }
+}

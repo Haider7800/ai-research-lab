@@ -1,0 +1,9 @@
+@import "tailwindcss";
+
+@theme {
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+html, body, #root { background: #060a13; color: #e2e8f0; }
+body { font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif; }
+canvas { touch-action: none; }
