@@ -1,0 +1,653 @@
+{
+  "project": "ZonePulse AI",
+  "generatedAt": "2026-12-25T14:38:34.022Z",
+  "runtime": {
+    "node": "v24.24.0",
+    "cpu": "Intel(R) Xeon(R) Processor",
+    "platform": "linux"
+  },
+  "config": {
+    "processingResolution": "384x216",
+    "simulationFps": 20,
+    "warmup": "one full untimed pass over all 5 scenarios per pipeline; timed pass skips the first 30 frames of each scenario"
+  },
+  "metricDefinitions": {
+    "crossingAbsError": "|predIN - gtIN| + |predOUT - gtOUT|; ground-truth crossings use the committed side outside the hysteresis deadband (pacing inside the deadband is not a crossing)",
+    "falseDetections": "detected blobs whose centroid is > 16 px from every ground-truth person (summed over frames)",
+    "occupancyMAE": "mean |estimated occupancy - ground-truth occupancy| over frames and the scenario's two zones (people)",
+    "idSwitches": "frames where a visible ground-truth person is matched (nearest confirmed, non-coasting track within 14 px) to a different track ID than its previous match",
+    "fragmentations": "sum over ground-truth people of (distinct matched confirmed track IDs - 1)",
+    "latency": "per-stage wall-clock ms/frame from performance.now(); for Naive, stage1 = frame differencing, stage2 = CCL, stage3 = tracking + unfiltered crossing, stage4 = pixel-ratio occupancy"
+  },
+  "scenarios": [
+    {
+      "id": "rush",
+      "name": "Rush-Hour Entry Gate",
+      "frames": 480,
+      "groundTruth": {
+        "in": 8,
+        "out": 4
+      },
+      "naive": {
+        "gtIn": 8,
+        "gtOut": 4,
+        "predIn": 32,
+        "predOut": 12,
+        "crossingAbsError": 32,
+        "inError": 24,
+        "outError": 8,
+        "framesWithFalseDetections": 1,
+        "falseDetections": 2,
+        "occupancyMAE": 0.99,
+        "idSwitches": 237,
+        "fragmentations": 188,
+        "confirmedTracks": 485
+      },
+      "zonepulse": {
+        "gtIn": 8,
+        "gtOut": 4,
+        "predIn": 8,
+        "predOut": 4,
+        "crossingAbsError": 0,
+        "inError": 0,
+        "outError": 0,
+        "framesWithFalseDetections": 0,
+        "falseDetections": 0,
+        "occupancyMAE": 0.04,
+        "idSwitches": 16,
+        "fragmentations": 8,
+        "confirmedTracks": 12
+      }
+    },
+    {
+      "id": "jitter",
+      "name": "Boundary-Jitter Hesitation",
+      "frames": 480,
+      "groundTruth": {
+        "in": 2,
+        "out": 2
+      },
+      "naive": {
+        "gtIn": 2,
+        "gtOut": 2,
+        "predIn": 4,
+        "predOut": 5,
+        "crossingAbsError": 5,
+        "inError": 2,
+        "outError": 3,
+        "framesWithFalseDetections": 5,
+        "falseDetections": 8,
+        "occupancyMAE": 0.5,
+        "idSwitches": 291,
+        "fragmentations": 208,
+        "confirmedTracks": 485
+      },
+      "zonepulse": {
+        "gtIn": 2,
+        "gtOut": 2,
+        "predIn": 2,
+        "predOut": 2,
+        "crossingAbsError": 0,
+        "inError": 0,
+        "outError": 0,
+        "framesWithFalseDetections": 0,
+        "falseDetections": 0,
+        "occupancyMAE": 0.061,
+        "idSwitches": 0,
+        "fragmentations": 0,
+        "confirmedTracks": 5
+      }
+    },
+    {
+      "id": "flicker",
+      "name": "Lighting Flicker & Cloud Shift",
+      "frames": 480,
+      "groundTruth": {
+        "in": 5,
+        "out": 5
+      },
+      "naive": {
+        "gtIn": 5,
+        "gtOut": 5,
+        "predIn": 20,
+        "predOut": 21,
+        "crossingAbsError": 31,
+        "inError": 15,
+        "outError": 16,
+        "framesWithFalseDetections": 24,
+        "falseDetections": 31,
+        "occupancyMAE": 7.491,
+        "idSwitches": 386,
+        "fragmentations": 296,
+        "confirmedTracks": 874
+      },
+      "zonepulse": {
+        "gtIn": 5,
+        "gtOut": 5,
+        "predIn": 5,
+        "predOut": 5,
+        "crossingAbsError": 0,
+        "inError": 0,
+        "outError": 0,
+        "framesWithFalseDetections": 4,
+        "falseDetections": 4,
+        "occupancyMAE": 0.004,
+        "idSwitches": 11,
+        "fragmentations": 7,
+        "confirmedTracks": 11
+      }
+    },
+    {
+      "id": "queue",
+      "name": "Queue Dwell & Crowd Surge",
+      "frames": 600,
+      "groundTruth": {
+        "in": 7,
+        "out": 2
+      },
+      "naive": {
+        "gtIn": 7,
+        "gtOut": 2,
+        "predIn": 14,
+        "predOut": 9,
+        "crossingAbsError": 14,
+        "inError": 7,
+        "outError": 7,
+        "framesWithFalseDetections": 9,
+        "falseDetections": 13,
+        "occupancyMAE": 1.203,
+        "idSwitches": 395,
+        "fragmentations": 250,
+        "confirmedTracks": 527
+      },
+      "zonepulse": {
+        "gtIn": 7,
+        "gtOut": 2,
+        "predIn": 7,
+        "predOut": 2,
+        "crossingAbsError": 0,
+        "inError": 0,
+        "outError": 0,
+        "framesWithFalseDetections": 0,
+        "falseDetections": 0,
+        "occupancyMAE": 0,
+        "idSwitches": 0,
+        "fragmentations": 0,
+        "confirmedTracks": 9
+      }
+    },
+    {
+      "id": "empty",
+      "name": "Empty Lobby Lighting Flicker (Control)",
+      "frames": 480,
+      "groundTruth": {
+        "in": 0,
+        "out": 0
+      },
+      "naive": {
+        "gtIn": 0,
+        "gtOut": 0,
+        "predIn": 0,
+        "predOut": 0,
+        "crossingAbsError": 0,
+        "inError": 0,
+        "outError": 0,
+        "framesWithFalseDetections": 63,
+        "falseDetections": 233,
+        "occupancyMAE": 14.026,
+        "idSwitches": 0,
+        "fragmentations": 0,
+        "confirmedTracks": 192
+      },
+      "zonepulse": {
+        "gtIn": 0,
+        "gtOut": 0,
+        "predIn": 0,
+        "predOut": 0,
+        "crossingAbsError": 0,
+        "inError": 0,
+        "outError": 0,
+        "framesWithFalseDetections": 3,
+        "falseDetections": 3,
+        "occupancyMAE": 0,
+        "idSwitches": 0,
+        "fragmentations": 0,
+        "confirmedTracks": 0
+      }
+    }
+  ],
+  "totals": {
+    "naive": {
+      "crossingAbsError": 82,
+      "falseDetections": 287,
+      "idSwitches": 1309,
+      "fragmentations": 942,
+      "occupancyMAE": 4.842
+    },
+    "zonepulse": {
+      "crossingAbsError": 0,
+      "falseDetections": 7,
+      "idSwitches": 27,
+      "fragmentations": 15,
+      "occupancyMAE": 0.021
+    }
+  },
+  "latency": {
+    "naive": {
+      "overall": {
+        "frames": 2370,
+        "stage1_ms": {
+          "avg": 0.346,
+          "p50": 0.33,
+          "p95": 0.394,
+          "p99": 0.694
+        },
+        "stage2_ms": {
+          "avg": 0.464,
+          "p50": 0.414,
+          "p95": 0.642,
+          "p99": 1.925
+        },
+        "stage3_ms": {
+          "avg": 0.033,
+          "p50": 0.029,
+          "p95": 0.062,
+          "p99": 0.088
+        },
+        "stage4_ms": {
+          "avg": 0.287,
+          "p50": 0.284,
+          "p95": 0.341,
+          "p99": 1.149
+        },
+        "total_ms": {
+          "avg": 1.13,
+          "p50": 1.044,
+          "p95": 1.501,
+          "p99": 3.459
+        },
+        "fps": 884.96
+      },
+      "perScenario": {
+        "rush": {
+          "frames": 450,
+          "stage1_ms": {
+            "avg": 0.351,
+            "p50": 0.341,
+            "p95": 0.366,
+            "p99": 0.724
+          },
+          "stage2_ms": {
+            "avg": 0.426,
+            "p50": 0.422,
+            "p95": 0.446,
+            "p99": 0.471
+          },
+          "stage3_ms": {
+            "avg": 0.046,
+            "p50": 0.043,
+            "p95": 0.066,
+            "p99": 0.122
+          },
+          "stage4_ms": {
+            "avg": 0.295,
+            "p50": 0.291,
+            "p95": 0.308,
+            "p99": 0.402
+          },
+          "total_ms": {
+            "avg": 1.118,
+            "p50": 1.098,
+            "p95": 1.174,
+            "p99": 1.541
+          },
+          "fps": 894.45
+        },
+        "jitter": {
+          "frames": 450,
+          "stage1_ms": {
+            "avg": 0.332,
+            "p50": 0.328,
+            "p95": 0.348,
+            "p99": 0.357
+          },
+          "stage2_ms": {
+            "avg": 0.405,
+            "p50": 0.406,
+            "p95": 0.423,
+            "p99": 0.44
+          },
+          "stage3_ms": {
+            "avg": 0.023,
+            "p50": 0.023,
+            "p95": 0.038,
+            "p99": 0.046
+          },
+          "stage4_ms": {
+            "avg": 0.285,
+            "p50": 0.284,
+            "p95": 0.294,
+            "p99": 0.31
+          },
+          "total_ms": {
+            "avg": 1.046,
+            "p50": 1.042,
+            "p95": 1.078,
+            "p99": 1.118
+          },
+          "fps": 956.02
+        },
+        "flicker": {
+          "frames": 450,
+          "stage1_ms": {
+            "avg": 0.343,
+            "p50": 0.329,
+            "p95": 0.395,
+            "p99": 0.709
+          },
+          "stage2_ms": {
+            "avg": 0.51,
+            "p50": 0.425,
+            "p95": 1.485,
+            "p99": 2.158
+          },
+          "stage3_ms": {
+            "avg": 0.045,
+            "p50": 0.045,
+            "p95": 0.07,
+            "p99": 0.095
+          },
+          "stage4_ms": {
+            "avg": 0.342,
+            "p50": 0.292,
+            "p95": 1.025,
+            "p99": 1.188
+          },
+          "total_ms": {
+            "avg": 1.241,
+            "p50": 1.099,
+            "p95": 2.948,
+            "p99": 3.623
+          },
+          "fps": 805.8
+        },
+        "queue": {
+          "frames": 570,
+          "stage1_ms": {
+            "avg": 0.353,
+            "p50": 0.334,
+            "p95": 0.524,
+            "p99": 0.717
+          },
+          "stage2_ms": {
+            "avg": 0.435,
+            "p50": 0.416,
+            "p95": 0.62,
+            "p99": 0.746
+          },
+          "stage3_ms": {
+            "avg": 0.035,
+            "p50": 0.032,
+            "p95": 0.06,
+            "p99": 0.088
+          },
+          "stage4_ms": {
+            "avg": 0.158,
+            "p50": 0.154,
+            "p95": 0.192,
+            "p99": 0.228
+          },
+          "total_ms": {
+            "avg": 0.981,
+            "p50": 0.94,
+            "p95": 1.375,
+            "p99": 1.617
+          },
+          "fps": 1019.37
+        },
+        "empty": {
+          "frames": 450,
+          "stage1_ms": {
+            "avg": 0.347,
+            "p50": 0.324,
+            "p95": 0.483,
+            "p99": 0.663
+          },
+          "stage2_ms": {
+            "avg": 0.552,
+            "p50": 0.392,
+            "p95": 1.472,
+            "p99": 2.214
+          },
+          "stage3_ms": {
+            "avg": 0.017,
+            "p50": 0.014,
+            "p95": 0.037,
+            "p99": 0.052
+          },
+          "stage4_ms": {
+            "avg": 0.387,
+            "p50": 0.28,
+            "p95": 1.128,
+            "p99": 1.221
+          },
+          "total_ms": {
+            "avg": 1.304,
+            "p50": 1.017,
+            "p95": 2.98,
+            "p99": 3.824
+          },
+          "fps": 766.87
+        }
+      }
+    },
+    "zonepulse": {
+      "overall": {
+        "frames": 2370,
+        "stage1_ms": {
+          "avg": 2.784,
+          "p50": 2.747,
+          "p95": 3.046,
+          "p99": 3.717
+        },
+        "stage2_ms": {
+          "avg": 1.287,
+          "p50": 1.263,
+          "p95": 1.42,
+          "p99": 2.145
+        },
+        "stage3_ms": {
+          "avg": 0.008,
+          "p50": 0.008,
+          "p95": 0.014,
+          "p99": 0.018
+        },
+        "stage4_ms": {
+          "avg": 0.874,
+          "p50": 0.857,
+          "p95": 0.953,
+          "p99": 1.502
+        },
+        "total_ms": {
+          "avg": 4.952,
+          "p50": 4.871,
+          "p95": 5.515,
+          "p99": 7.209
+        },
+        "fps": 201.94
+      },
+      "perScenario": {
+        "rush": {
+          "frames": 450,
+          "stage1_ms": {
+            "avg": 2.8,
+            "p50": 2.755,
+            "p95": 3.168,
+            "p99": 3.216
+          },
+          "stage2_ms": {
+            "avg": 1.299,
+            "p50": 1.277,
+            "p95": 1.454,
+            "p99": 1.526
+          },
+          "stage3_ms": {
+            "avg": 0.012,
+            "p50": 0.011,
+            "p95": 0.016,
+            "p99": 0.019
+          },
+          "stage4_ms": {
+            "avg": 0.865,
+            "p50": 0.856,
+            "p95": 1.005,
+            "p99": 1.059
+          },
+          "total_ms": {
+            "avg": 4.977,
+            "p50": 4.884,
+            "p95": 5.623,
+            "p99": 5.772
+          },
+          "fps": 200.92
+        },
+        "jitter": {
+          "frames": 450,
+          "stage1_ms": {
+            "avg": 2.757,
+            "p50": 2.742,
+            "p95": 2.813,
+            "p99": 3.328
+          },
+          "stage2_ms": {
+            "avg": 1.27,
+            "p50": 1.257,
+            "p95": 1.313,
+            "p99": 1.53
+          },
+          "stage3_ms": {
+            "avg": 0.008,
+            "p50": 0.007,
+            "p95": 0.011,
+            "p99": 0.018
+          },
+          "stage4_ms": {
+            "avg": 0.88,
+            "p50": 0.867,
+            "p95": 0.911,
+            "p99": 1.064
+          },
+          "total_ms": {
+            "avg": 4.915,
+            "p50": 4.878,
+            "p95": 5.02,
+            "p99": 5.887
+          },
+          "fps": 203.46
+        },
+        "flicker": {
+          "frames": 450,
+          "stage1_ms": {
+            "avg": 2.786,
+            "p50": 2.755,
+            "p95": 2.83,
+            "p99": 3.767
+          },
+          "stage2_ms": {
+            "avg": 1.281,
+            "p50": 1.269,
+            "p95": 1.344,
+            "p99": 1.548
+          },
+          "stage3_ms": {
+            "avg": 0.009,
+            "p50": 0.009,
+            "p95": 0.014,
+            "p99": 0.025
+          },
+          "stage4_ms": {
+            "avg": 0.864,
+            "p50": 0.853,
+            "p95": 0.904,
+            "p99": 1.398
+          },
+          "total_ms": {
+            "avg": 4.94,
+            "p50": 4.882,
+            "p95": 5.06,
+            "p99": 6.249
+          },
+          "fps": 202.43
+        },
+        "queue": {
+          "frames": 570,
+          "stage1_ms": {
+            "avg": 2.816,
+            "p50": 2.752,
+            "p95": 3.575,
+            "p99": 3.899
+          },
+          "stage2_ms": {
+            "avg": 1.332,
+            "p50": 1.274,
+            "p95": 1.939,
+            "p99": 2.307
+          },
+          "stage3_ms": {
+            "avg": 0.008,
+            "p50": 0.007,
+            "p95": 0.013,
+            "p99": 0.017
+          },
+          "stage4_ms": {
+            "avg": 0.898,
+            "p50": 0.853,
+            "p95": 1.411,
+            "p99": 1.65
+          },
+          "total_ms": {
+            "avg": 5.054,
+            "p50": 4.884,
+            "p95": 6.85,
+            "p99": 7.792
+          },
+          "fps": 197.86
+        },
+        "empty": {
+          "frames": 450,
+          "stage1_ms": {
+            "avg": 2.752,
+            "p50": 2.735,
+            "p95": 2.809,
+            "p99": 3.58
+          },
+          "stage2_ms": {
+            "avg": 1.241,
+            "p50": 1.22,
+            "p95": 1.288,
+            "p99": 1.976
+          },
+          "stage3_ms": {
+            "avg": 0.001,
+            "p50": 0.001,
+            "p95": 0.003,
+            "p99": 0.004
+          },
+          "stage4_ms": {
+            "avg": 0.853,
+            "p50": 0.843,
+            "p95": 0.886,
+            "p99": 1.404
+          },
+          "total_ms": {
+            "avg": 4.848,
+            "p50": 4.799,
+            "p95": 4.96,
+            "p99": 6.713
+          },
+          "fps": 206.27
+        }
+      }
+    }
+  }
+}
