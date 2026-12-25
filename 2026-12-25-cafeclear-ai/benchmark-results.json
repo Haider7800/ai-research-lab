@@ -1,0 +1,236 @@
+{
+  "generatedAt": "2026-12-25T06:52:35.829Z",
+  "runtime": {
+    "node": "v24.24.0",
+    "cpu": "Intel(R) Xeon(R) Processor"
+  },
+  "config": {
+    "sampleRate": 16000,
+    "fftSize": 512,
+    "hopSize": 256,
+    "frameBudgetMs": 16,
+    "olaDelaySamples": 256,
+    "cafeParams": {
+      "hpfCutoffHz": 85,
+      "notchQ": 12,
+      "mcraSpeechSmoothing": 0.8,
+      "mcraNoiseSmoothing": 0.85,
+      "mcraMinWindow": 25,
+      "mcraSubWindows": 6,
+      "mcraDelta": 4,
+      "initFrames": 8,
+      "vadEnergyRatio": 2.2,
+      "vadFluxRatio": 0.35,
+      "hangoverFrames": 10,
+      "ddAlpha": 0.98,
+      "oversubAlpha": 2.5,
+      "beta": 0.06,
+      "freqSmooth": true,
+      "gainTimeSmooth": 0.3,
+      "gateAttenuationDb": 14,
+      "gateRelease": 0.6
+    },
+    "naiveParams": {
+      "hpfCutoffHz": 100,
+      "rmsThreshold": 0.035,
+      "gateAttenuation": 0
+    }
+  },
+  "metricNotes": {
+    "snr": "Time-domain SNR (dB) vs the clean synthetic reference, delay-aligned by the 256-sample overlap-add delay, with one least-squares scalar for global level. Input SNR = noisy mixture vs clean.",
+    "lsd": "Log-spectral distance (dB) vs clean reference over speech-active frames, level-aligned; lower is better.",
+    "retention": "Speech-frame retention (%): speech-active frames whose level-aligned output energy is within 10 dB of the clean frame energy. quietRetention = same over the quietest 35% of speech frames."
+  },
+  "scenes": [
+    {
+      "id": "espresso",
+      "name": "Espresso Steam & Grinder Rush",
+      "durationSec": 6.378625,
+      "inputSnrDb": -2.17764657030383,
+      "naive": {
+        "outputSnrDb": -4.619708512246778,
+        "gainDb": -2.4420619419429475,
+        "lsdDb": 54.08289103951216,
+        "retention": 98.34024896265561,
+        "quietRetention": 95.29411764705883
+      },
+      "cafeclear": {
+        "outputSnrDb": -5.164310838875899,
+        "gainDb": -2.986664268572069,
+        "lsdDb": 43.243912854856255,
+        "retention": 99.1701244813278,
+        "quietRetention": 100
+      }
+    },
+    {
+      "id": "babble",
+      "name": "Crowded Cafe Babble",
+      "durationSec": 7.7801875,
+      "inputSnrDb": 1.0955677455700181,
+      "naive": {
+        "outputSnrDb": -1.281213772859394,
+        "gainDb": -2.376781518429412,
+        "lsdDb": 31.33649632636913,
+        "retention": 93.94904458598727,
+        "quietRetention": 82.72727272727273
+      },
+      "cafeclear": {
+        "outputSnrDb": 2.239896148507671,
+        "gainDb": 1.1443284029376528,
+        "lsdDb": 22.181910824150265,
+        "retention": 85.98726114649682,
+        "quietRetention": 72.72727272727273
+      }
+    },
+    {
+      "id": "traffic",
+      "name": "Street Traffic & AC Hum",
+      "durationSec": 8.337625,
+      "inputSnrDb": 0.2256647315828612,
+      "naive": {
+        "outputSnrDb": -2.3592868328269128,
+        "gainDb": -2.584951564409774,
+        "lsdDb": 33.42435189642945,
+        "retention": 97.99426934097421,
+        "quietRetention": 94.3089430894309
+      },
+      "cafeclear": {
+        "outputSnrDb": -3.5478199009823514,
+        "gainDb": -3.7734846325652125,
+        "lsdDb": 22.613893179592488,
+        "retention": 69.34097421203438,
+        "quietRetention": 52.03252032520325
+      }
+    },
+    {
+      "id": "office",
+      "name": "Open-Office Keyboard & Fan",
+      "durationSec": 6.665125,
+      "inputSnrDb": 2.9001563017921383,
+      "naive": {
+        "outputSnrDb": -0.19870295032831914,
+        "gainDb": -3.0988592521204574,
+        "lsdDb": 43.10474863308713,
+        "retention": 100,
+        "quietRetention": 100
+      },
+      "cafeclear": {
+        "outputSnrDb": 1.18585696806236,
+        "gainDb": -1.7142993337297783,
+        "lsdDb": 31.853337652755066,
+        "retention": 77.6470588235294,
+        "quietRetention": 47.77777777777778
+      }
+    },
+    {
+      "id": "studio",
+      "name": "Quiet Studio Speech (Control)",
+      "durationSec": 7.1335,
+      "inputSnrDb": 22.12782658282457,
+      "naive": {
+        "outputSnrDb": 2.143300018392505,
+        "gainDb": -19.984526564432066,
+        "lsdDb": 33.99120749039989,
+        "retention": 55.51724137931034,
+        "quietRetention": 4.901960784313726
+      },
+      "cafeclear": {
+        "outputSnrDb": 1.5489310546453308,
+        "gainDb": -20.578895528179242,
+        "lsdDb": 25.522581576458048,
+        "retention": 95.86206896551724,
+        "quietRetention": 88.23529411764706
+      }
+    }
+  ],
+  "overall": {
+    "noisyScenes": {
+      "inputSnrDb": 0.510935552160297,
+      "naive": {
+        "outputSnrDb": -2.114728017065351,
+        "gainDb": -2.625663569225648,
+        "lsdDb": 40.48712197384947
+      },
+      "cafeclear": {
+        "outputSnrDb": -1.3215944058220548,
+        "gainDb": -1.8325299579823517,
+        "lsdDb": 29.97326362783852
+      }
+    },
+    "allScenes": {
+      "naive": {
+        "lsdDb": 39.187939077159555
+      },
+      "cafeclear": {
+        "lsdDb": 29.083127217562424
+      }
+    }
+  },
+  "timedFramesPerScene": {
+    "espresso": 398,
+    "babble": 486,
+    "traffic": 521,
+    "office": 416,
+    "studio": 445
+  },
+  "latency": {
+    "naive": {
+      "total": {
+        "avg": 0.03394058252430942,
+        "p50": 0.0337039999976696,
+        "p95": 0.03408399999898393,
+        "p99": 0.0435120000038296,
+        "rtf": 0.0021212864077693387,
+        "framesPerSec": 29463.253887400588,
+        "n": 2266
+      }
+    },
+    "cafeclear": {
+      "stage1": {
+        "avg": 0.014755113856985542,
+        "p50": 0.014663000001746695,
+        "p95": 0.014811999993980862,
+        "p99": 0.019309000002976973,
+        "rtf": 0.0009221946160615964,
+        "framesPerSec": 67773.11308421846,
+        "n": 2266
+      },
+      "stage2": {
+        "avg": 0.007100377758304512,
+        "p50": 0.007007999993220437,
+        "p95": 0.009187999996356666,
+        "p99": 0.013675000001967419,
+        "rtf": 0.000443773609894032,
+        "framesPerSec": 140837.57710361434,
+        "n": 2266
+      },
+      "stage3": {
+        "avg": 0.004798796116391901,
+        "p50": 0.004811999999219552,
+        "p95": 0.006127000000560656,
+        "p99": 0.0066609999994398095,
+        "rtf": 0.0002999247572744938,
+        "framesPerSec": 208385.59833458313,
+        "n": 2266
+      },
+      "stage4": {
+        "avg": 0.028501678287693843,
+        "p50": 0.0283179999969434,
+        "p95": 0.0290580000000773,
+        "p99": 0.033407000002625864,
+        "rtf": 0.0017813548929808652,
+        "framesPerSec": 35085.653199298424,
+        "n": 2266
+      },
+      "total": {
+        "avg": 0.05515596601937579,
+        "p50": 0.05491999999867403,
+        "p95": 0.05877200000031735,
+        "p99": 0.06544600000052014,
+        "rtf": 0.003447247876210987,
+        "framesPerSec": 18130.404961971097,
+        "n": 2266
+      }
+    }
+  }
+}
