@@ -1,0 +1,565 @@
+{
+  "project": "ContextTrim AI",
+  "generatedAt": "2026-12-26T06:29:03.144Z",
+  "runtime": {
+    "node": "v24.24.0",
+    "cpu": "Intel(R) Xeon(R) Processor",
+    "cpuCount": 8,
+    "platform": "linux"
+  },
+  "config": {
+    "tokenBudget": 4096,
+    "scenarios": 5,
+    "seedsPerScenario": 40,
+    "seeds": [
+      20261226,
+      20261227,
+      20261228,
+      20261229,
+      20261230,
+      20261231,
+      20261232,
+      20261233,
+      20261234,
+      20261235,
+      20261236,
+      20261237,
+      20261238,
+      20261239,
+      20261240,
+      20261241,
+      20261242,
+      20261243,
+      20261244,
+      20261245,
+      20261246,
+      20261247,
+      20261248,
+      20261249,
+      20261250,
+      20261251,
+      20261252,
+      20261253,
+      20261254,
+      20261255,
+      20261256,
+      20261257,
+      20261258,
+      20261259,
+      20261260,
+      20261261,
+      20261262,
+      20261263,
+      20261264,
+      20261265
+    ],
+    "timedEpisodes": 200,
+    "timedTurnsPerMethod": 4800,
+    "warmup": "untimed runEpisode over all 5 scenarios x first 3 seeds for both methods (JIT warm-up)",
+    "tokenEstimator": "deterministic BPE-like estimator: alpha words split into <=4-char pieces, digit runs into <=3-digit pieces, each punctuation char and newline = 1 token"
+  },
+  "metricDefinitions": {
+    "constraintRecallPct": "at the final turn, % of ground-truth critical constraints/contracts/safety rules whose marker is present in the packed context (mean over seeds)",
+    "latestStateAccuracyPct": "at the final turn, % of state keys whose last visible assertion (in reading order, including the active-state snapshot) equals the ground-truth latest value; scenarios without state keys are excluded",
+    "staleFactPoisoning": "count of (episode, state key) pairs whose last visible assertion is a superseded value; rate = count / state-key checks",
+    "tokensSavedVsRawPct": "mean over episodes of (raw uncompacted history tokens - final packed tokens) / raw uncompacted history tokens",
+    "budgetOverflowTurns": "turns (prefixes) whose packed context exceeds the token budget",
+    "verbatimTurnFidelityPct": "% of original turns whose full rendered text appears verbatim in the final packed context",
+    "latency": "wall-clock ms per compaction call (re-compacting the history prefix after each turn) from performance.now(); ContextTrim stage timings are measured inside the engine"
+  },
+  "scenarios": [
+    {
+      "id": "debug",
+      "name": "Long-Horizon Debug Session",
+      "turns": 32,
+      "episodes": 40,
+      "control": false,
+      "naive": {
+        "constraintRecallPct": 0,
+        "latestStateAccuracyPct": null,
+        "staleFactPoisoningCount": 0,
+        "staleFactPoisoningRatePct": null,
+        "stateKeyChecks": 0,
+        "meanRawHistoryTokens": 17425.3,
+        "meanFinalContextTokens": 3807.6,
+        "meanContextTokensPerTurn": 2931.04,
+        "tokensSavedVsRawPct": 78.13,
+        "budgetOverflowTurns": 0,
+        "budgetOverflowEpisodes": 0,
+        "verbatimTurnFidelityPct": 24.61
+      },
+      "contexttrim": {
+        "constraintRecallPct": 100,
+        "latestStateAccuracyPct": null,
+        "staleFactPoisoningCount": 0,
+        "staleFactPoisoningRatePct": null,
+        "stateKeyChecks": 0,
+        "meanRawHistoryTokens": 17425.3,
+        "meanFinalContextTokens": 2622.48,
+        "meanContextTokensPerTurn": 2338.94,
+        "tokensSavedVsRawPct": 84.93,
+        "budgetOverflowTurns": 0,
+        "budgetOverflowEpisodes": 0,
+        "verbatimTurnFidelityPct": 40.63
+      }
+    },
+    {
+      "id": "supersession",
+      "name": "State-Supersession Trap",
+      "turns": 24,
+      "episodes": 40,
+      "control": false,
+      "naive": {
+        "constraintRecallPct": 0,
+        "latestStateAccuracyPct": 0,
+        "staleFactPoisoningCount": 160,
+        "staleFactPoisoningRatePct": 100,
+        "stateKeyChecks": 160,
+        "meanRawHistoryTokens": 5488.25,
+        "meanFinalContextTokens": 3607.48,
+        "meanContextTokensPerTurn": 1857.87,
+        "tokensSavedVsRawPct": 34.28,
+        "budgetOverflowTurns": 0,
+        "budgetOverflowEpisodes": 0,
+        "verbatimTurnFidelityPct": 54.17
+      },
+      "contexttrim": {
+        "constraintRecallPct": 100,
+        "latestStateAccuracyPct": 100,
+        "staleFactPoisoningCount": 0,
+        "staleFactPoisoningRatePct": 0,
+        "stateKeyChecks": 160,
+        "meanRawHistoryTokens": 5488.25,
+        "meanFinalContextTokens": 2241.6,
+        "meanContextTokensPerTurn": 1656.99,
+        "tokensSavedVsRawPct": 59.16,
+        "budgetOverflowTurns": 0,
+        "budgetOverflowEpisodes": 0,
+        "verbatimTurnFidelityPct": 37.5
+      }
+    },
+    {
+      "id": "flood",
+      "name": "Tool-Output Flood",
+      "turns": 28,
+      "episodes": 40,
+      "control": false,
+      "naive": {
+        "constraintRecallPct": 0,
+        "latestStateAccuracyPct": 0,
+        "staleFactPoisoningCount": 0,
+        "staleFactPoisoningRatePct": 0,
+        "stateKeyChecks": 120,
+        "meanRawHistoryTokens": 33812.57,
+        "meanFinalContextTokens": 1498.63,
+        "meanContextTokensPerTurn": 2276.17,
+        "tokensSavedVsRawPct": 95.57,
+        "budgetOverflowTurns": 0,
+        "budgetOverflowEpisodes": 0,
+        "verbatimTurnFidelityPct": 8.21
+      },
+      "contexttrim": {
+        "constraintRecallPct": 100,
+        "latestStateAccuracyPct": 100,
+        "staleFactPoisoningCount": 0,
+        "staleFactPoisoningRatePct": 0,
+        "stateKeyChecks": 120,
+        "meanRawHistoryTokens": 33812.57,
+        "meanFinalContextTokens": 2346.53,
+        "meanContextTokensPerTurn": 2488.79,
+        "tokensSavedVsRawPct": 93.06,
+        "budgetOverflowTurns": 0,
+        "budgetOverflowEpisodes": 0,
+        "verbatimTurnFidelityPct": 38.84
+      }
+    },
+    {
+      "id": "refactor",
+      "name": "Cross-File Refactor Chain",
+      "turns": 30,
+      "episodes": 40,
+      "control": false,
+      "naive": {
+        "constraintRecallPct": 0,
+        "latestStateAccuracyPct": null,
+        "staleFactPoisoningCount": 0,
+        "staleFactPoisoningRatePct": null,
+        "stateKeyChecks": 0,
+        "meanRawHistoryTokens": 12314.6,
+        "meanFinalContextTokens": 3184.2,
+        "meanContextTokensPerTurn": 2721.1,
+        "tokensSavedVsRawPct": 74.15,
+        "budgetOverflowTurns": 0,
+        "budgetOverflowEpisodes": 0,
+        "verbatimTurnFidelityPct": 26.67
+      },
+      "contexttrim": {
+        "constraintRecallPct": 100,
+        "latestStateAccuracyPct": null,
+        "staleFactPoisoningCount": 0,
+        "staleFactPoisoningRatePct": null,
+        "stateKeyChecks": 0,
+        "meanRawHistoryTokens": 12314.6,
+        "meanFinalContextTokens": 3256.85,
+        "meanContextTokensPerTurn": 1946.83,
+        "tokensSavedVsRawPct": 73.55,
+        "budgetOverflowTurns": 0,
+        "budgetOverflowEpisodes": 0,
+        "verbatimTurnFidelityPct": 38.92
+      }
+    },
+    {
+      "id": "control",
+      "name": "Short Clean Session (Control)",
+      "turns": 6,
+      "episodes": 40,
+      "control": true,
+      "naive": {
+        "constraintRecallPct": 100,
+        "latestStateAccuracyPct": 100,
+        "staleFactPoisoningCount": 0,
+        "staleFactPoisoningRatePct": 0,
+        "stateKeyChecks": 40,
+        "meanRawHistoryTokens": 161,
+        "meanFinalContextTokens": 161,
+        "meanContextTokensPerTurn": 93.67,
+        "tokensSavedVsRawPct": 0,
+        "budgetOverflowTurns": 0,
+        "budgetOverflowEpisodes": 0,
+        "verbatimTurnFidelityPct": 100
+      },
+      "contexttrim": {
+        "constraintRecallPct": 100,
+        "latestStateAccuracyPct": 100,
+        "staleFactPoisoningCount": 0,
+        "staleFactPoisoningRatePct": 0,
+        "stateKeyChecks": 40,
+        "meanRawHistoryTokens": 161,
+        "meanFinalContextTokens": 161,
+        "meanContextTokensPerTurn": 93.67,
+        "tokensSavedVsRawPct": 0,
+        "budgetOverflowTurns": 0,
+        "budgetOverflowEpisodes": 0,
+        "verbatimTurnFidelityPct": 100
+      }
+    }
+  ],
+  "overall": {
+    "naive": {
+      "episodes": 200,
+      "evaluatedTurns": 4800,
+      "constraintRecallPct": 20,
+      "latestStateAccuracyPct": 33.33,
+      "staleFactPoisoningCount": 160,
+      "stateKeyChecks": 320,
+      "staleFactPoisoningRatePct": 50,
+      "meanRawHistoryTokens": 13840.34,
+      "meanFinalContextTokens": 2451.78,
+      "meanContextTokensPerTurn": 1975.97,
+      "tokensSavedVsRawPct": 56.43,
+      "budgetOverflowTurns": 0,
+      "budgetOverflowEpisodes": 0
+    },
+    "contexttrim": {
+      "episodes": 200,
+      "evaluatedTurns": 4800,
+      "constraintRecallPct": 100,
+      "latestStateAccuracyPct": 100,
+      "staleFactPoisoningCount": 0,
+      "stateKeyChecks": 320,
+      "staleFactPoisoningRatePct": 0,
+      "meanRawHistoryTokens": 13840.34,
+      "meanFinalContextTokens": 2125.69,
+      "meanContextTokensPerTurn": 1705.04,
+      "tokensSavedVsRawPct": 62.14,
+      "budgetOverflowTurns": 0,
+      "budgetOverflowEpisodes": 0
+    }
+  },
+  "controlScenario": {
+    "name": "Short Clean Session (Control)",
+    "naiveVerbatimFidelityPct": 100,
+    "contexttrimVerbatimFidelityPct": 100,
+    "naiveConstraintRecallPct": 100,
+    "contexttrimConstraintRecallPct": 100,
+    "naiveTokensSavedPct": 0,
+    "contexttrimTokensSavedPct": 0,
+    "destructiveOverCompressionPct": 0
+  },
+  "latency": {
+    "naive": {
+      "overall": {
+        "turns": 4800,
+        "total_ms": {
+          "avg": 0.504,
+          "p50": 0.418,
+          "p95": 1.539,
+          "p99": 1.883
+        },
+        "turnsPerSec": 1984.13,
+        "wallClockMs": 2422.03
+      },
+      "perScenario": {
+        "debug": {
+          "turns": 1280,
+          "total_ms": {
+            "avg": 0.571,
+            "p50": 0.586,
+            "p95": 1.089,
+            "p99": 1.172
+          },
+          "turnsPerSec": 1751.31
+        },
+        "supersession": {
+          "turns": 960,
+          "total_ms": {
+            "avg": 0.193,
+            "p50": 0.176,
+            "p95": 0.453,
+            "p99": 0.69
+          },
+          "turnsPerSec": 5181.35
+        },
+        "flood": {
+          "turns": 1120,
+          "total_ms": {
+            "avg": 0.944,
+            "p50": 0.923,
+            "p95": 1.851,
+            "p99": 2.162
+          },
+          "turnsPerSec": 1059.32
+        },
+        "refactor": {
+          "turns": 1200,
+          "total_ms": {
+            "avg": 0.369,
+            "p50": 0.394,
+            "p95": 0.675,
+            "p99": 0.744
+          },
+          "turnsPerSec": 2710.03
+        },
+        "control": {
+          "turns": 240,
+          "total_ms": {
+            "avg": 0.01,
+            "p50": 0.01,
+            "p95": 0.017,
+            "p99": 0.022
+          },
+          "turnsPerSec": 100000
+        }
+      }
+    },
+    "contexttrim": {
+      "overall": {
+        "turns": 4800,
+        "total_ms": {
+          "avg": 0.716,
+          "p50": 0.597,
+          "p95": 2.429,
+          "p99": 2.965
+        },
+        "turnsPerSec": 1396.65,
+        "stage1_pin_ms": {
+          "avg": 0.385,
+          "p50": 0.27,
+          "p95": 1.482,
+          "p99": 1.799
+        },
+        "stage2_dedup_supersession_ms": {
+          "avg": 0.086,
+          "p50": 0.073,
+          "p95": 0.283,
+          "p99": 0.356
+        },
+        "stage3_salience_compact_ms": {
+          "avg": 0.057,
+          "p50": 0.016,
+          "p95": 0.314,
+          "p99": 0.418
+        },
+        "stage4_pack_ms": {
+          "avg": 0.189,
+          "p50": 0.19,
+          "p95": 0.409,
+          "p99": 0.476
+        },
+        "wallClockMs": 3495.32
+      },
+      "perScenario": {
+        "debug": {
+          "turns": 1280,
+          "total_ms": {
+            "avg": 0.808,
+            "p50": 0.827,
+            "p95": 1.55,
+            "p99": 1.773
+          },
+          "turnsPerSec": 1237.62,
+          "stage1_pin_ms": {
+            "avg": 0.44,
+            "p50": 0.442,
+            "p95": 0.945,
+            "p99": 1.177
+          },
+          "stage2_dedup_supersession_ms": {
+            "avg": 0.106,
+            "p50": 0.106,
+            "p95": 0.221,
+            "p99": 0.253
+          },
+          "stage3_salience_compact_ms": {
+            "avg": 0.037,
+            "p50": 0.035,
+            "p95": 0.082,
+            "p99": 0.096
+          },
+          "stage4_pack_ms": {
+            "avg": 0.225,
+            "p50": 0.252,
+            "p95": 0.367,
+            "p99": 0.426
+          }
+        },
+        "supersession": {
+          "turns": 960,
+          "total_ms": {
+            "avg": 0.169,
+            "p50": 0.097,
+            "p95": 0.677,
+            "p99": 0.874
+          },
+          "turnsPerSec": 5917.16,
+          "stage1_pin_ms": {
+            "avg": 0.043,
+            "p50": 0,
+            "p95": 0.295,
+            "p99": 0.389
+          },
+          "stage2_dedup_supersession_ms": {
+            "avg": 0.015,
+            "p50": 0,
+            "p95": 0.106,
+            "p99": 0.152
+          },
+          "stage3_salience_compact_ms": {
+            "avg": 0.005,
+            "p50": 0,
+            "p95": 0.031,
+            "p99": 0.061
+          },
+          "stage4_pack_ms": {
+            "avg": 0.107,
+            "p50": 0.097,
+            "p95": 0.255,
+            "p99": 0.318
+          }
+        },
+        "flood": {
+          "turns": 1120,
+          "total_ms": {
+            "avg": 1.502,
+            "p50": 1.521,
+            "p95": 2.939,
+            "p99": 3.733
+          },
+          "turnsPerSec": 665.78,
+          "stage1_pin_ms": {
+            "avg": 0.857,
+            "p50": 0.832,
+            "p95": 1.784,
+            "p99": 2.507
+          },
+          "stage2_dedup_supersession_ms": {
+            "avg": 0.165,
+            "p50": 0.162,
+            "p95": 0.353,
+            "p99": 0.42
+          },
+          "stage3_salience_compact_ms": {
+            "avg": 0.183,
+            "p50": 0.175,
+            "p95": 0.409,
+            "p99": 0.463
+          },
+          "stage4_pack_ms": {
+            "avg": 0.296,
+            "p50": 0.322,
+            "p95": 0.467,
+            "p99": 0.548
+          }
+        },
+        "refactor": {
+          "turns": 1200,
+          "total_ms": {
+            "avg": 0.465,
+            "p50": 0.512,
+            "p95": 1.035,
+            "p99": 1.111
+          },
+          "turnsPerSec": 2150.54,
+          "stage1_pin_ms": {
+            "avg": 0.235,
+            "p50": 0.254,
+            "p95": 0.554,
+            "p99": 0.616
+          },
+          "stage2_dedup_supersession_ms": {
+            "avg": 0.064,
+            "p50": 0.069,
+            "p95": 0.148,
+            "p99": 0.159
+          },
+          "stage3_salience_compact_ms": {
+            "avg": 0.013,
+            "p50": 0.01,
+            "p95": 0.032,
+            "p99": 0.039
+          },
+          "stage4_pack_ms": {
+            "avg": 0.153,
+            "p50": 0.167,
+            "p95": 0.298,
+            "p99": 0.322
+          }
+        },
+        "control": {
+          "turns": 240,
+          "total_ms": {
+            "avg": 0.005,
+            "p50": 0.005,
+            "p95": 0.009,
+            "p99": 0.01
+          },
+          "turnsPerSec": 200000,
+          "stage1_pin_ms": {
+            "avg": 0,
+            "p50": 0,
+            "p95": 0,
+            "p99": 0
+          },
+          "stage2_dedup_supersession_ms": {
+            "avg": 0,
+            "p50": 0,
+            "p95": 0,
+            "p99": 0
+          },
+          "stage3_salience_compact_ms": {
+            "avg": 0,
+            "p50": 0,
+            "p95": 0,
+            "p99": 0
+          },
+          "stage4_pack_ms": {
+            "avg": 0.005,
+            "p50": 0.005,
+            "p95": 0.009,
+            "p99": 0.01
+          }
+        }
+      }
+    }
+  }
+}
