@@ -24,6 +24,7 @@ Every folder is one experiment with its code, exact setup (hardware, model, data
 | 2026-12-25 | [CafeClear AI — Real-Time Noisy-Cafe Voice Cleaner & Live Captions](2026-12-25-cafeclear-ai/) | Not posted yet |
 | 2026-12-25 | [ZonePulse AI — Computer Vision — Real-Time Crowd, Directional Tripwire & Zone Dwell-Time Counter](2026-12-25-zonepulse-ai/) | Not posted yet |
 | 2026-12-26 | [ContextTrim AI — Real-Time Agent Context-Window Rot & Memory-Compaction Sandbox](2026-12-26-contexttrim-ai/) | [LinkedIn Post](https://www.linkedin.com/feed/update/urn:li:activity:7542476981842440192/) |
+| 2026-12-26 | [SoundPulse AI — Real-Time Voice AI Acoustic Anomaly & Clap/Event Detector](2026-12-26-soundpulse-ai/) | Not posted yet |
 
 Built by Hafiz Haider Ali, Junior AI Engineer @ AI Instant Labs and BS AI student.
 Also see: [ElderGuard, a real-time fall & inactivity alarm](https://github.com/Haider7800/elderguard-fall-inactivity-alert).
