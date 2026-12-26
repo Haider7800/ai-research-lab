@@ -23,7 +23,7 @@ Every folder is one experiment with its code, exact setup (hardware, model, data
 | 2026-12-24 | [Onset Clock — Live EEG seizure-onset monitor](2026-12-24-onset-clock/) | Not posted yet |
 | 2026-12-25 | [CafeClear AI — Real-Time Noisy-Cafe Voice Cleaner & Live Captions](2026-12-25-cafeclear-ai/) | Not posted yet |
 | 2026-12-25 | [ZonePulse AI — Computer Vision — Real-Time Crowd, Directional Tripwire & Zone Dwell-Time Counter](2026-12-25-zonepulse-ai/) | Not posted yet |
-| 2026-12-26 | [ContextTrim AI — Real-Time Agent Context-Window Rot & Memory-Compaction Sandbox](2026-12-26-contexttrim-ai/) | Not posted yet |
+| 2026-12-26 | [ContextTrim AI — Real-Time Agent Context-Window Rot & Memory-Compaction Sandbox](2026-12-26-contexttrim-ai/) | [LinkedIn Post](https://www.linkedin.com/feed/update/urn:li:activity:7542476981842440192/) |
 
 Built by Hafiz Haider Ali, Junior AI Engineer @ AI Instant Labs and BS AI student.
 Also see: [ElderGuard, a real-time fall & inactivity alarm](https://github.com/Haider7800/elderguard-fall-inactivity-alert).
