@@ -1,0 +1,13 @@
+numpy>=1.26
+opencv-python-headless>=4.9
+pillow>=10.0
+matplotlib>=3.8
+torch>=2.2
+torchvision>=0.17
+ultralytics>=8.3
+onnx>=1.16
+onnxruntime>=1.18
+scipy>=1.11
+tqdm>=4.66
+huggingface_hub>=0.23
+pytest>=8.0

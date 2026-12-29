@@ -1,0 +1,20 @@
+DepthDoubt AI code is MIT-licensed (see repository LICENSE).
+
+KITTI Vision Benchmark Suite
+  Images, labels and calibrations used at evaluation time are copyright
+  Andreas Geiger, Philip Lenz and Raquel Urtasun, licensed CC BY-NC-SA 3.0.
+  https://www.cvlibs.net/datasets/kitti/
+  A few evaluation frames used by the Beat-the-AI game, if present under
+  public/demo/, remain under CC BY-NC-SA 3.0 and are not relicensed as MIT.
+
+Sample dashcam clip
+  "Dashcam recording example - Panorama II BlackBox Dashcam daylight"
+  Author: Fernost. License: CC0 1.0.
+  https://commons.wikimedia.org/wiki/File:Dashcam_recording_example_-_Panorama_II_BlackBox_Dashcam_daylight.mp4.ogv
+  The bundled file public/sample/dashcam.webm is a short excerpt, re-encoded.
+
+YOLOv8n weights and ONNX export: Ultralytics, AGPL-3.0.
+https://github.com/ultralytics/ultralytics
+
+Depth Anything V2 (optional metric cue): Apache-2.0 for the Small checkpoint
+used here. https://github.com/DepthAnything/Depth-Anything-V2

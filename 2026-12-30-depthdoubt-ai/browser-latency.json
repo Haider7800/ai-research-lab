@@ -1,0 +1,11 @@
+{
+  "url": "http://127.0.0.1:4173/",
+  "telemetry": "2.6 FPS \u00b7 382 ms/frame \u00b7 wasm \u00b7 sample",
+  "fps": 2.6,
+  "ms_per_frame": 382,
+  "provider": "wasm",
+  "privacy_note_visible": true,
+  "hardware_note": "Measured in headless Google Chrome on this VM. See benchmark-results.json hardware block for CPU.",
+  "browser": "Google Chrome headless",
+  "viewport": "1280x900"
+}
