@@ -1,0 +1,157 @@
+{
+  "source": "KITTI",
+  "rounds": [
+    {
+      "id": "000002",
+      "image": "./demo/000002.jpg",
+      "highlight": [
+        659.2887573242188,
+        191.5070037841797,
+        701.5636596679688,
+        224.2213897705078
+      ],
+      "gtM": 34.38,
+      "naiveM": 23.738771201882418,
+      "fusedM": 32.403555007586505,
+      "band": [
+        20.55143697025651,
+        44.2556730449165
+      ],
+      "doubt": 0.72,
+      "note": "Ground truth is the KITTI location z of this car, in metres. Image \u00a9 KITTI, CC BY-NC-SA 3.0."
+    },
+    {
+      "id": "000003",
+      "image": "./demo/000003.jpg",
+      "highlight": [
+        616.8534545898438,
+        187.35861206054688,
+        723.4251098632812,
+        284.28497314453125
+      ],
+      "gtM": 13.22,
+      "naiveM": 10.943085917578609,
+      "fusedM": 11.210523017000854,
+      "band": [
+        9.295319143425477,
+        13.125726890576232
+      ],
+      "doubt": 0.156369162775117,
+      "note": "Ground truth is the KITTI location z of this car, in metres. Image \u00a9 KITTI, CC BY-NC-SA 3.0."
+    },
+    {
+      "id": "000004",
+      "image": "./demo/000004.jpg",
+      "highlight": [
+        277.8213806152344,
+        185.84664916992188,
+        343.99493408203125,
+        213.57598876953125
+      ],
+      "gtM": 38.26,
+      "naiveM": 29.944478397193883,
+      "fusedM": 31.82081805407378,
+      "band": [
+        21.952691314292622,
+        41.68894479385494
+      ],
+      "doubt": 0.14797619876238333,
+      "note": "Ground truth is the KITTI location z of this car, in metres. Image \u00a9 KITTI, CC BY-NC-SA 3.0."
+    },
+    {
+      "id": "000006",
+      "image": "./demo/000006.jpg",
+      "highlight": [
+        507.9526672363281,
+        171.0802001953125,
+        576.340087890625,
+        212.1017303466797
+      ],
+      "gtM": 31.73,
+      "naiveM": 39.68633402479719,
+      "fusedM": 35.92930385719886,
+      "band": [
+        0.3,
+        126.66361851564733
+      ],
+      "doubt": 0.7539077626263531,
+      "note": "Ground truth is the KITTI location z of this car, in metres. Image \u00a9 KITTI, CC BY-NC-SA 3.0."
+    },
+    {
+      "id": "000007",
+      "image": "./demo/000007.jpg",
+      "highlight": [
+        563.6376953125,
+        174.77162170410156,
+        617.080078125,
+        224.890625
+      ],
+      "gtM": 25.01,
+      "naiveM": 23.433470425877932,
+      "fusedM": 34.203393301159394,
+      "band": [
+        0.3,
+        158.68635255442106
+      ],
+      "doubt": 0.8888961479425614,
+      "note": "Ground truth is the KITTI location z of this car, in metres. Image \u00a9 KITTI, CC BY-NC-SA 3.0."
+    },
+    {
+      "id": "000008",
+      "image": "./demo/000008.jpg",
+      "highlight": [
+        738.7200927734375,
+        168.68289184570312,
+        790.193115234375,
+        207.57862854003906
+      ],
+      "gtM": 33.2,
+      "naiveM": 35.116249309736425,
+      "fusedM": 31.596837067311608,
+      "band": [
+        21.75450847263176,
+        41.43916566199145
+      ],
+      "doubt": 0.2668877142247479,
+      "note": "Ground truth is the KITTI location z of this car, in metres. Image \u00a9 KITTI, CC BY-NC-SA 3.0."
+    },
+    {
+      "id": "000009",
+      "image": "./demo/000009.jpg",
+      "highlight": [
+        598.8729858398438,
+        176.9998016357422,
+        659.3599853515625,
+        228.65814208984375
+      ],
+      "gtM": 23.88,
+      "naiveM": 21.851401479065625,
+      "fusedM": 21.327097519534973,
+      "band": [
+        13.17389828594395,
+        29.480296753125998
+      ],
+      "doubt": 0.72,
+      "note": "Ground truth is the KITTI location z of this car, in metres. Image \u00a9 KITTI, CC BY-NC-SA 3.0."
+    },
+    {
+      "id": "000011",
+      "image": "./demo/000011.jpg",
+      "highlight": [
+        443.53387451171875,
+        174.01165771484375,
+        505.6517028808594,
+        225.37796020507812
+      ],
+      "gtM": 26.64,
+      "naiveM": 23.21604670018972,
+      "fusedM": 22.440206391046058,
+      "band": [
+        18.52878207417406,
+        26.351630707918055
+      ],
+      "doubt": 0.17159169273747665,
+      "note": "Ground truth is the KITTI location z of this car, in metres. Image \u00a9 KITTI, CC BY-NC-SA 3.0."
+    }
+  ]
+}

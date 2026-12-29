@@ -1,0 +1,16 @@
+.venv/
+node_modules/
+dist/
+data/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.pt
+runs/
+public/ort/
+
+
+public/models/yolov8n_640.onnx
+public/models/yolov8n_640_int8.onnx
+public/models/yolov8n_320.onnx
+/yolov8n.onnx
