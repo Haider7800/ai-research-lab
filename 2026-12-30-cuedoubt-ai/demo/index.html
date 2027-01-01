@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CueDoubt AI — demo</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div>
+      <h1>CueDoubt AI</h1>
+      <p>Single-camera vehicle distance that reports when its own range is untrustworthy.</p>
+    </div>
+    <div class="badge">Playback of precomputed KITTI outputs · no live model in the browser</div>
+  </header>
+
+  <section class="controls">
+    <button id="prev">Prev</button>
+    <button id="play">Play</button>
+    <button id="next">Next</button>
+    <label>Frame <input id="slider" type="range" min="0" max="0" value="0" /></label>
+    <span id="frameLabel">—</span>
+    <label class="file">Overlay local KITTI image <input id="imageFile" type="file" accept="image/*" /></label>
+  </section>
+
+  <section class="stats" id="stats"></section>
+
+  <section class="grid">
+    <article>
+      <h2>Naive fixed calibration</h2>
+      <canvas id="naiveCam" width="620" height="200"></canvas>
+      <canvas id="naiveBev" width="620" height="280"></canvas>
+    </article>
+    <article>
+      <h2>CueDoubt · band + doubt</h2>
+      <canvas id="ddCam" width="620" height="200"></canvas>
+      <canvas id="ddBev" width="620" height="280"></canvas>
+    </article>
+  </section>
+
+  <section class="table-wrap">
+    <h2>Vehicles on this frame</h2>
+    <table id="vehTable">
+      <thead>
+        <tr>
+          <th>Class</th><th>Naive Z</th><th>CueDoubt Z</th><th>Band</th><th>Doubt</th><th>Cues</th><th>Naive warn</th><th>CueDoubt warn</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <footer>
+    Open this folder with a static server if the browser blocks local JSON:
+    <code>python -m http.server 8080</code> then visit <code>/demo/</code>.
+    Built by Hafiz Haider Ali.
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
